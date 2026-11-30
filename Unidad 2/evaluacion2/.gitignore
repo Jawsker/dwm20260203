@@ -6,3 +6,6 @@ __pycache__/
 *.local.json
 deploy/.env
 .local-tokens/
+
+# Ejecuciones de depuración local (no son evidencia de la Unidad 3)
+validacion/ejecuciones/*-LOCAL/

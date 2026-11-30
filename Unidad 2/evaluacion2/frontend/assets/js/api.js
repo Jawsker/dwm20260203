@@ -11,7 +11,11 @@
     'use strict';
 
     var meta = document.querySelector('meta[name="lr-api-base"]');
-    var BASE = ((meta && meta.content) || 'http://localhost:8000').replace(/\/$/, '') + '/api/v1';
+    /* «same-origin»: la API se sirve en la misma dirección que el sitio (el contenedor del sitio reenvía /api/ al
+       gateway). Se usa en Codespaces y permite abrir el sitio por su URL pública o por localhost:8080. */
+    var origen = (meta && meta.content) || 'http://localhost:8000';
+    if (origen === 'same-origin') origen = window.location.origin;
+    var BASE = origen.replace(/\/$/, '') + '/api/v1';
 
     function ApiError(status, code, message, correlationId, details) {
         this.name = 'ApiError';
