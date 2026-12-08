@@ -16,6 +16,7 @@
 
 | Commit | Fecha | Mensaje |
 |---|---|---|
+| caa8427 | 2026-12-08 | MANUAL02: revalidación en teléfono real de INC-05 e INC-06 (8/8 consolidado) |
 | 83447b9 | 2026-12-08 | MANUAL01: versión registrada correctamente |
 | 80aabca | 2026-12-08 | Móvil real (MANUAL01): panel como tarjetas en pantallas angostas (INC-05) y mensaje de perfil por campo (INC-06) |
 | b1f5fff | 2026-12-08 | Unidad 3: expediente (informe, matriz de trazabilidad, indicadores, incidencias, índice de evidencias, bitácora); protocolo 1.1 |

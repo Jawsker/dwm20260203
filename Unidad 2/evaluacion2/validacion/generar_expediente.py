@@ -128,7 +128,7 @@ CONCLUSIONES = {
     "R17": ("D", "Los 9 recorridos con vista móvil se aprobaron con emulación Pixel 7 (412×915). En un teléfono real, el protocolo "
                  "manual encontró 2 defectos que la emulación no detectó (INC-05, INC-06); tras corregirlos, los 8 pasos quedaron "
                  "aprobados (MANUAL01 + MANUAL02), por HTTP y por el borde HTTPS.",
-            "Un solo teléfono Android con Chrome; otros navegadores (Safari/iOS) no probados.", "Bajo",
+            "Un solo teléfono (Samsung Galaxy A15, Android, Chrome); otros navegadores (Safari/iOS) no probados.", "Bajo",
             "Repetir el protocolo manual en un iPhone y la suite de navegador (RUN03) como regresión."),
 }
 

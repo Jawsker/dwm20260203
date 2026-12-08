@@ -1,7 +1,7 @@
 # MANUAL02 · Revalidación en dispositivo real (INC-05, INC-06) y paso pendiente M05
 
 - Fecha y hora: 2026-12-08, 19:45–19:47 (America/Santiago)
-- Dispositivo: el mismo teléfono Android con Chrome de MANUAL01 · vertical
+- Dispositivo: Samsung Galaxy A15 (Android), Chrome — el mismo de MANUAL01 · vertical
 - Sistema: mismo despliegue, ahora por el borde HTTPS (puerto 8443, Caddy) · código del commit 80aabca (correcciones de INC-05 e INC-06)
 - Ejecutor: Matías Palma
 
