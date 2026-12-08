@@ -1,0 +1,16 @@
+{
+  "metodo": "GET",
+  "ruta": "/api/v1/products?limit=100",
+  "estado": 503,
+  "correlacion": "79bddb77878a4d85",
+  "idempotency_key": null,
+  "solicitud": null,
+  "respuesta": {
+    "error": {
+      "code": "upstream_unavailable",
+      "message": "El servicio inventory no está disponible.",
+      "correlation_id": "79bddb77878a4d85"
+    }
+  },
+  "set_cookie": null
+}

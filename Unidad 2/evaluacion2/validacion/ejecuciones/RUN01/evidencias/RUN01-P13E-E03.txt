@@ -1,0 +1,4 @@
+2026-12-08T20:46:32.500Z  gateway   cid=5ae1e45a0a9f4f14  I  gateway → auth-service: validando la sesión (cookie HttpOnly)
+2026-12-08T20:46:32.509Z  gateway   cid=5ae1e45a0a9f4f14  I  gateway: auth-service validó la sesión → usuario u_ana, rol customer
+2026-12-08T20:46:32.509Z  gateway   cid=5ae1e45a0a9f4f14  W  gateway: autorización DENEGADA en S21 (GET /admin/products): rol customer no está en ['staff', 'admin'] → 403
+2026-12-08T20:46:32.509Z  gateway   cid=5ae1e45a0a9f4f14  I  request

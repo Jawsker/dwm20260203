@@ -1,0 +1,32 @@
+{
+  "idempotency_keys": [
+    "61ee58a9-b666-43dd-bd43-b48a39b5ed32",
+    "61ee58a9-b666-43dd-bd43-b48a39b5ed32"
+  ],
+  "pedido_primer_intento": {
+    "id": "LR-8502CFE4",
+    "status": "awaiting_payment",
+    "total": 3490,
+    "currency": "CLP",
+    "created_at": "2026-12-08T20:46:24Z",
+    "expires_at": "2026-12-08T21:01:24Z",
+    "items": [
+      {
+        "product_id": "p02",
+        "nombre": "Baguette rústica",
+        "qty": 1,
+        "unit_price": 3490,
+        "subtotal": 3490
+      }
+    ],
+    "payment": {
+      "status": "none"
+    },
+    "refund_required": false,
+    "customer_id": "u_ana",
+    "notes": null
+  },
+  "pedido_segundo_intento": "LR-8502CFE4",
+  "conteo_antes": 3,
+  "conteo_despues": 4
+}

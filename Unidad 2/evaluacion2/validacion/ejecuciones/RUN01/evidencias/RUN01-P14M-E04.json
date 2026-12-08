@@ -1,0 +1,34 @@
+{
+  "_id": "LR-F9CCD1D9",
+  "status": "preparing",
+  "history": [
+    {
+      "status": "pending_reservation",
+      "at": {
+        "$date": "2026-12-08T20:45:33.071Z"
+      },
+      "by": "customer"
+    },
+    {
+      "status": "awaiting_payment",
+      "at": {
+        "$date": "2026-12-08T20:45:33.082Z"
+      },
+      "by": "system"
+    },
+    {
+      "status": "paid",
+      "at": {
+        "$date": "2026-12-08T20:45:41.947Z"
+      },
+      "by": "payments"
+    },
+    {
+      "status": "preparing",
+      "at": {
+        "$date": "2026-12-08T20:46:41.428Z"
+      },
+      "by": "staff"
+    }
+  ]
+}

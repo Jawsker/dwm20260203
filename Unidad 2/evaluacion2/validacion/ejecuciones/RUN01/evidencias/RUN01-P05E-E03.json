@@ -1,0 +1,30 @@
+{
+  "p09_antes": {
+    "id": "p09",
+    "categoria": "salados",
+    "emoji": "🥟",
+    "nombre": "Empanaditas de queso",
+    "descripcion": "Pack de 10 unidades para horno o freidora.",
+    "precio": 5990,
+    "disponible": true,
+    "stock": 20,
+    "reservado": 0,
+    "disponible_unidades": 20,
+    "activo": true
+  },
+  "p09_despues": {
+    "id": "p09",
+    "categoria": "salados",
+    "emoji": "🥟",
+    "nombre": "Empanaditas de queso",
+    "descripcion": "Pack de 10 unidades para horno o freidora.",
+    "precio": 5990,
+    "disponible": true,
+    "stock": 1,
+    "reservado": 0,
+    "disponible_unidades": 1,
+    "activo": true
+  },
+  "pedidos_antes": 2,
+  "pedidos_despues": 3
+}

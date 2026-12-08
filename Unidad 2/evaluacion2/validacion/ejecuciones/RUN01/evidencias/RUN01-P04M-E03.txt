@@ -1,0 +1,9 @@
+2026-12-08T20:45:41.900Z  gateway   cid=41cd02e782654804  I  gateway → auth-service: validando la sesión (cookie HttpOnly)
+2026-12-08T20:45:41.910Z  gateway   cid=41cd02e782654804  I  gateway: auth-service validó la sesión → usuario u_ana, rol customer
+2026-12-08T20:45:41.910Z  gateway   cid=41cd02e782654804  I  gateway: autorización OK en S18: rol customer permitido
+2026-12-08T20:45:41.911Z  gateway   cid=41cd02e782654804  I  gateway: enrutando S18 → payments POST /internal/sandbox/sbx_hyW9vcCoH0fRKqP3oplIeQ/decide (clave de servicio edge/gateway__payments desde el gestor de secretos)
+2026-12-08T20:45:41.916Z  payments  cid=41cd02e782654804  I  payments: clave de servicio de 'gateway' verificada con el secreto edge/gateway__payments → llamada PERMITIDA
+2026-12-08T20:45:41.917Z  payments  cid=41cd02e782654804  I  MongoDB payments.payments: consulta (find)
+2026-12-08T20:45:41.973Z  payments  cid=41cd02e782654804  I  request
+2026-12-08T20:45:41.977Z  gateway   cid=41cd02e782654804  I  gateway: payments respondió 200 a S18
+2026-12-08T20:45:41.977Z  gateway   cid=41cd02e782654804  I  request

@@ -1,0 +1,10 @@
+{
+  "estado": 401,
+  "respuesta": {
+    "error": {
+      "code": "edge_unauthorized",
+      "message": "Acceso directo sin identidad de servicio autorizada.",
+      "correlation_id": "e61c01af3e3b4d47"
+    }
+  }
+}

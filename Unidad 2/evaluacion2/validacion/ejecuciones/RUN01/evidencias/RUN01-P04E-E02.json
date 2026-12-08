@@ -1,0 +1,15 @@
+{
+  "metodo": "POST",
+  "ruta": "/api/v1/payments/sbx_ukyBZtF5IubduyiqhcTukQ/sandbox-decision",
+  "estado": 200,
+  "correlacion": "256fe513752e4d16",
+  "idempotency_key": null,
+  "solicitud": {
+    "outcome": "approve"
+  },
+  "respuesta": {
+    "event_id": "evt_760e489d127ef510",
+    "webhook_status": 200
+  },
+  "set_cookie": null
+}

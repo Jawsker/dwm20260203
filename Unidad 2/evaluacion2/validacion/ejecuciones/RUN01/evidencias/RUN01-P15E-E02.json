@@ -1,0 +1,279 @@
+{
+  "metodo": "POST",
+  "ruta": "/api/v1/graphql",
+  "estado": 200,
+  "correlacion": "ad44842f41524438",
+  "idempotency_key": null,
+  "solicitud": {
+    "query": "query($n:Int,$o:Int){ yo{ id rol perfil{ nombre telefono direccion } } pedidos(primeros:$n, desplazamiento:$o){ total items{ id estado total creado expira estadoPago requiereReembolso lineas{ nombre cantidad subtotal producto{ emoji disponible } } } } }",
+    "variables": {
+      "n": 5,
+      "o": 0
+    }
+  },
+  "respuesta": {
+    "data": {
+      "yo": {
+        "id": "u_ana",
+        "rol": "customer",
+        "perfil": {
+          "nombre": "Ana Pérez (ficticia)",
+          "telefono": "+56 9 1111 2222",
+          "direccion": "Av. Ejemplo 123, Santiago"
+        }
+      },
+      "pedidos": {
+        "total": 5,
+        "items": [
+          {
+            "id": "LR-A139BBD9",
+            "estado": "awaiting_payment",
+            "total": 2990,
+            "creado": "2026-12-08T20:46:28Z",
+            "expira": "2026-12-08T21:01:28Z",
+            "estadoPago": "failed",
+            "requiereReembolso": false,
+            "lineas": [
+              {
+                "nombre": "Hallulla sin gluten",
+                "cantidad": 1,
+                "subtotal": 2990,
+                "producto": null
+              }
+            ]
+          },
+          {
+            "id": "LR-8502CFE4",
+            "estado": "awaiting_payment",
+            "total": 3490,
+            "creado": "2026-12-08T20:46:24Z",
+            "expira": "2026-12-08T21:01:24Z",
+            "estadoPago": "pending",
+            "requiereReembolso": false,
+            "lineas": [
+              {
+                "nombre": "Baguette rústica",
+                "cantidad": 1,
+                "subtotal": 3490,
+                "producto": null
+              }
+            ]
+          },
+          {
+            "id": "LR-0410AD82",
+            "estado": "rejected",
+            "total": 11980,
+            "creado": "2026-12-08T20:46:20Z",
+            "expira": null,
+            "estadoPago": "none",
+            "requiereReembolso": false,
+            "lineas": [
+              {
+                "nombre": "Empanaditas de queso",
+                "cantidad": 2,
+                "subtotal": 11980,
+                "producto": null
+              }
+            ]
+          },
+          {
+            "id": "LR-F9CCD1D9",
+            "estado": "preparing",
+            "total": 22870,
+            "creado": "2026-12-08T20:45:33Z",
+            "expira": "2026-12-08T21:00:33Z",
+            "estadoPago": "succeeded",
+            "requiereReembolso": false,
+            "lineas": [
+              {
+                "nombre": "Pan de molde",
+                "cantidad": 2,
+                "subtotal": 6380,
+                "producto": null
+              },
+              {
+                "nombre": "Cheesecake de frutos rojos",
+                "cantidad": 1,
+                "subtotal": 16490,
+                "producto": null
+              }
+            ]
+          },
+          {
+            "id": "LR-B77BB6A8",
+            "estado": "preparing",
+            "total": 22870,
+            "creado": "2026-12-08T20:45:22Z",
+            "expira": "2026-12-08T21:00:22Z",
+            "estadoPago": "succeeded",
+            "requiereReembolso": false,
+            "lineas": [
+              {
+                "nombre": "Pan de molde",
+                "cantidad": 2,
+                "subtotal": 6380,
+                "producto": null
+              },
+              {
+                "nombre": "Cheesecake de frutos rojos",
+                "cantidad": 1,
+                "subtotal": 16490,
+                "producto": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "message": "El servicio inventory no está disponible.",
+        "locations": [
+          {
+            "line": 1,
+            "column": 218
+          }
+        ],
+        "path": [
+          "pedidos",
+          "items",
+          0,
+          "lineas",
+          0,
+          "producto"
+        ],
+        "extensions": {
+          "code": "upstream_unavailable",
+          "status": 503
+        }
+      },
+      {
+        "message": "El servicio inventory no está disponible.",
+        "locations": [
+          {
+            "line": 1,
+            "column": 218
+          }
+        ],
+        "path": [
+          "pedidos",
+          "items",
+          1,
+          "lineas",
+          0,
+          "producto"
+        ],
+        "extensions": {
+          "code": "upstream_unavailable",
+          "status": 503
+        }
+      },
+      {
+        "message": "El servicio inventory no está disponible.",
+        "locations": [
+          {
+            "line": 1,
+            "column": 218
+          }
+        ],
+        "path": [
+          "pedidos",
+          "items",
+          2,
+          "lineas",
+          0,
+          "producto"
+        ],
+        "extensions": {
+          "code": "upstream_unavailable",
+          "status": 503
+        }
+      },
+      {
+        "message": "El servicio inventory no está disponible.",
+        "locations": [
+          {
+            "line": 1,
+            "column": 218
+          }
+        ],
+        "path": [
+          "pedidos",
+          "items",
+          3,
+          "lineas",
+          0,
+          "producto"
+        ],
+        "extensions": {
+          "code": "upstream_unavailable",
+          "status": 503
+        }
+      },
+      {
+        "message": "El servicio inventory no está disponible.",
+        "locations": [
+          {
+            "line": 1,
+            "column": 218
+          }
+        ],
+        "path": [
+          "pedidos",
+          "items",
+          4,
+          "lineas",
+          0,
+          "producto"
+        ],
+        "extensions": {
+          "code": "upstream_unavailable",
+          "status": 503
+        }
+      },
+      {
+        "message": "El servicio inventory no está disponible.",
+        "locations": [
+          {
+            "line": 1,
+            "column": 218
+          }
+        ],
+        "path": [
+          "pedidos",
+          "items",
+          3,
+          "lineas",
+          1,
+          "producto"
+        ],
+        "extensions": {
+          "code": "upstream_unavailable",
+          "status": 503
+        }
+      },
+      {
+        "message": "El servicio inventory no está disponible.",
+        "locations": [
+          {
+            "line": 1,
+            "column": 218
+          }
+        ],
+        "path": [
+          "pedidos",
+          "items",
+          4,
+          "lineas",
+          1,
+          "producto"
+        ],
+        "extensions": {
+          "code": "upstream_unavailable",
+          "status": 503
+        }
+      }
+    ]
+  },
+  "set_cookie": null
+}

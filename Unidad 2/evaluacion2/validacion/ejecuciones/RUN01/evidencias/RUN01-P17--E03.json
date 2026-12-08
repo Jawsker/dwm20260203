@@ -1,0 +1,10 @@
+{
+  "estado": 401,
+  "respuesta": {
+    "error": {
+      "code": "invalid_signature",
+      "message": "Firma del webhook inválida o vencida.",
+      "correlation_id": "64818f2d5e0840a8"
+    }
+  }
+}

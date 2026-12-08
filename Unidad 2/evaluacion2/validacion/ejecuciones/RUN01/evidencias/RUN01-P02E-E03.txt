@@ -1,0 +1,3 @@
+2026-12-08T20:46:59.917Z  gateway   cid=79bddb77878a4d85  I  gateway: S01 (GET /products) es pública, no requiere sesión
+2026-12-08T20:46:59.921Z  gateway   cid=79bddb77878a4d85  I  gateway: enrutando S01 → inventory GET /internal/products (clave de servicio edge/gateway__inventory desde el gestor de secretos)
+2026-12-08T20:47:00.018Z  gateway   cid=79bddb77878a4d85  I  request

@@ -1,0 +1,10 @@
+{
+  "estado": 403,
+  "respuesta": {
+    "error": {
+      "code": "forbidden",
+      "message": "Tu rol no permite esta operación.",
+      "correlation_id": "5ae1e45a0a9f4f14"
+    }
+  }
+}

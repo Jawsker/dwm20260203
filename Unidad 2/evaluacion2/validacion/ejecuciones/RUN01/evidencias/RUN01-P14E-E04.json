@@ -1,0 +1,34 @@
+{
+  "_id": "LR-B77BB6A8",
+  "status": "preparing",
+  "history": [
+    {
+      "status": "pending_reservation",
+      "at": {
+        "$date": "2026-12-08T20:45:22.088Z"
+      },
+      "by": "customer"
+    },
+    {
+      "status": "awaiting_payment",
+      "at": {
+        "$date": "2026-12-08T20:45:22.118Z"
+      },
+      "by": "system"
+    },
+    {
+      "status": "paid",
+      "at": {
+        "$date": "2026-12-08T20:45:38.277Z"
+      },
+      "by": "payments"
+    },
+    {
+      "status": "preparing",
+      "at": {
+        "$date": "2026-12-08T20:46:36.021Z"
+      },
+      "by": "staff"
+    }
+  ]
+}
