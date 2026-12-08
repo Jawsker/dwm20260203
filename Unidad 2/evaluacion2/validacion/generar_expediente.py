@@ -449,16 +449,20 @@ def main():
     a("Los porcentajes no equivalen a probabilidad de éxito en producción.\n")
 
     a("## 8. Análisis\n")
-    a("- **Esperado vs observado:** en la versión final todos los criterios del protocolo se observaron. En la primera ejecución, P10 "
-      "reveló un defecto que afectaba a un flujo completo desde la experiencia del usuario (la compra quedaba trabada sin indicar "
-      "qué hacer), aunque el control de seguridad funcionaba (401, sin pedido). P05 falló por un criterio mal redactado, no por el sistema. En el teléfono real aparecieron dos defectos de interfaz que la "
-      "emulación no detectó (INC-05: acción del panel fuera de vista; INC-06: mensaje de error sin indicar el campo); ambos se "
-      "corrigieron y se revalidaron en el mismo teléfono y con RUN03.\n"
+    a("- **Esperado vs observado:** en esta última versión se observaron todos los criterios del protocolo. Se diagnosticaron "
+      "los puntos señalados en la entrega anterior y se corrigieron defectos de la implementación del sitio. P10 reveló un "
+      "defecto que afectaba a un flujo completo desde la experiencia del usuario (la compra quedaba trabada sin indicar qué "
+      "hacer), aunque el control de seguridad funcionaba (401, sin pedido). P05 falló por un criterio mal redactado, no por el "
+      "sistema. En el teléfono real aparecieron dos defectos de interfaz que la emulación no detectó (INC-05: acción del panel "
+      "fuera de vista; INC-06: mensaje de error sin indicar el campo); ambos se corrigieron y se revalidaron en el mismo "
+      "teléfono y con RUN03.\n"
       "- **Fallos limitados a condiciones específicas:** INC-03 e INC-04 dependían solo de la configuración del entorno de pruebas.\n"
-      "- **Corroboración entre capas:** las pruebas de éxito y rechazo críticas (P03, P04, P05, P06, P10, P12, P14) comparan la pantalla, "
-      "la respuesta de la API, los logs con la misma correlación y la base de datos; un 200 o un mensaje de la pantalla no se aceptó solo.\n"
-      "- **Carga:** fuera del alcance de esta unidad (sin objetivos de rendimiento). La medición real de la U2 dio 0 errores, pero solo "
-      "el panel cumplió su p95 objetivo con CPU saturada (2 vCPU compartidas); no se concluye sobre rendimiento.\n")
+      "- **Corroboración entre capas:** las pruebas de éxito y rechazo críticas (P03, P04, P05, P06, P10, P12, P14) comparan la "
+      "pantalla, la respuesta de la API, los logs con la misma correlación y la base de datos; un 200 o un mensaje de la pantalla "
+      "no se aceptó solo.\n"
+      "- **Carga:** la medición real de la U2 (25 clientes simultáneos, `docs/evidencia/real/carga-real.md`) dio 0 errores en "
+      "1 275 solicitudes, pero solo el panel cumplió su p95 objetivo, con la CPU saturada (2 vCPU compartidas por el sistema y el "
+      "generador). Esta unidad no fija objetivos de rendimiento, por lo que no se concluye sobre la fluidez con muchos usuarios.\n")
     a("**Amenazas a la validez:** datos sintéticos y pocos (12 productos, 5 usuarios); vista móvil automática por emulación y un solo teléfono real (Samsung Galaxy A15, Chrome); "
       "proveedor de pagos sandbox (doble de prueba); Vault en modo desarrollo; entorno único (un Codespace de 2 vCPU); el mismo "
       "autor implementó y validó los flujos (sesgo del observador, mitigado con criterios escritos antes y verificación automática); "
