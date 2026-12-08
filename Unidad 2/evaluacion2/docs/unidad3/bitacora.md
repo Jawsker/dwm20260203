@@ -19,6 +19,7 @@
 
 | Commit | Fecha | Mensaje |
 |---|---|---|
+| f3a4272 | 2026-12-08 | Unidad 3: RUN03 (commit limpio 06294a2) como versión final; evolución RUN01→RUN02→RUN03 |
 | bafb2d8 | 2026-12-08 | Resultados de la validación sobre el sistema real (2026-12-08) |
 | 06294a2 | 2026-12-08 | Protocolo manual: dispositivo Samsung Galaxy A15 |
 | caa8427 | 2026-12-08 | MANUAL02: revalidación en teléfono real de INC-05 e INC-06 (8/8 consolidado) |

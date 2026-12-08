@@ -451,13 +451,15 @@ def main():
     a("## 8. Análisis\n")
     a("- **Esperado vs observado:** en la versión final todos los criterios del protocolo se observaron. En la primera ejecución, P10 "
       "reveló un defecto que afectaba a un flujo completo desde la experiencia del usuario (la compra quedaba trabada sin indicar "
-      "qué hacer), aunque el control de seguridad funcionaba (401, sin pedido). P05 falló por un criterio mal redactado, no por el sistema.\n"
+      "qué hacer), aunque el control de seguridad funcionaba (401, sin pedido). P05 falló por un criterio mal redactado, no por el sistema. En el teléfono real aparecieron dos defectos de interfaz que la "
+      "emulación no detectó (INC-05: acción del panel fuera de vista; INC-06: mensaje de error sin indicar el campo); ambos se "
+      "corrigieron y se revalidaron en el mismo teléfono y con RUN03.\n"
       "- **Fallos limitados a condiciones específicas:** INC-03 e INC-04 dependían solo de la configuración del entorno de pruebas.\n"
       "- **Corroboración entre capas:** las pruebas de éxito y rechazo críticas (P03, P04, P05, P06, P10, P12, P14) comparan la pantalla, "
       "la respuesta de la API, los logs con la misma correlación y la base de datos; un 200 o un mensaje de la pantalla no se aceptó solo.\n"
       "- **Carga:** fuera del alcance de esta unidad (sin objetivos de rendimiento). La medición real de la U2 dio 0 errores, pero solo "
       "el panel cumplió su p95 objetivo con CPU saturada (2 vCPU compartidas); no se concluye sobre rendimiento.\n")
-    a("**Amenazas a la validez:** datos sintéticos y pocos (12 productos, 5 usuarios); vista móvil por emulación, no por teléfono real; "
+    a("**Amenazas a la validez:** datos sintéticos y pocos (12 productos, 5 usuarios); vista móvil automática por emulación y un solo teléfono real (Samsung Galaxy A15, Chrome); "
       "proveedor de pagos sandbox (doble de prueba); Vault en modo desarrollo; entorno único (un Codespace de 2 vCPU); el mismo "
       "autor implementó y validó los flujos (sesgo del observador, mitigado con criterios escritos antes y verificación automática); "
       "una sola ejecución final por prueba.\n")
@@ -466,7 +468,7 @@ def main():
     a("### Matriz de conclusiones\n")
     a(tabla(["Req.", "Afirmación", "Criterio(s)", "Ejecuciones y evidencias", "Resultado", "Límite de validez", "Riesgo pendiente", "Próxima acción"],
             [[r, CONCLUSIONES[r][1], ", ".join(sorted({c for p in r_p[r] for c in P.PRUEBAS[p]['ca']})) or "suite",
-              (", ".join(f"{FINAL}-{p}" for p in r_p[r]) + ("; " if r_p[r] and r_s[r] else "") + (f"suite real ({len(r_s[r])} pruebas)" if r_s[r] else "")) or "—",
+              (", ".join(f"{FINAL}-{p}" for p in r_p[r]) + ("; " if r_p[r] and r_s[r] else "") + (f"suite real ({len(r_s[r])} prueba{'s' if len(r_s[r]) != 1 else ''})" if r_s[r] else "")) or "—",
               {"D": "Demostrado", "PD": "Parcial", "ND": "No demostrado"}[CONCLUSIONES[r][0]], CONCLUSIONES[r][2], CONCLUSIONES[r][3], CONCLUSIONES[r][4]]
              for r in reqs]) + "\n")
     a("### Por recorrido crítico\n")
@@ -479,7 +481,7 @@ def main():
       "y auditoría vio el panel sin datos personales ni acciones.\n")
     a(f"**Conclusión global:** en el entorno evaluado (Docker Compose en un Codespace, versión `{VERSION_FINAL}`), {len(dem)} de {len(reqs)} "
       f"requisitos quedan demostrados con evidencia corroborada entre interfaz, servicios y datos, y {len(par)} quedan parcialmente "
-      "demostrados (inventario y contacto sin prueba de interfaz, rotación real de secretos y teléfono real pendientes). No se afirma que el "
+      "demostrados (inventario y contacto sin prueba de interfaz; rotación real de secretos en Vault). No se afirma que el "
       "sistema esté listo para producción: falta un proveedor de pagos real, Vault persistente, certificado público y pruebas de rendimiento "
       "en un entorno separado.\n")
 
