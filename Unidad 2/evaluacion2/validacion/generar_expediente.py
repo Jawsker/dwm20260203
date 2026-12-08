@@ -125,10 +125,11 @@ CONCLUSIONES = {
                  "al volver el servicio se recupera; auth caído falla cerrado; RabbitMQ caído no afecta el pago.",
             "Caídas provocadas deteniendo contenedores, no fallos parciales (latencia, red intermitente).", "Medio",
             "Agregar pruebas de latencia alta en una dependencia."),
-    "R17": ("PD", "Los 9 recorridos con vista móvil se aprobaron con emulación Pixel 7 (412×915). En un teléfono real (MANUAL01) "
-                  "5 de 8 pasos se aprobaron; se encontraron 2 defectos que la emulación no detectó (INC-05 panel, INC-06 mensaje).",
-            "Un solo teléfono Android con Chrome; correcciones aún sin revalidar en dispositivo.", "Medio",
-            "Ejecutar MANUAL02 (M05, M06, M08) tras las correcciones y repetir la suite de navegador (RUN03)."),
+    "R17": ("D", "Los 9 recorridos con vista móvil se aprobaron con emulación Pixel 7 (412×915). En un teléfono real, el protocolo "
+                 "manual encontró 2 defectos que la emulación no detectó (INC-05, INC-06); tras corregirlos, los 8 pasos quedaron "
+                 "aprobados (MANUAL01 + MANUAL02), por HTTP y por el borde HTTPS.",
+            "Un solo teléfono Android con Chrome; otros navegadores (Safari/iOS) no probados.", "Bajo",
+            "Repetir el protocolo manual en un iPhone y la suite de navegador (RUN03) como regresión."),
 }
 
 INCIDENCIAS = [
@@ -166,16 +167,16 @@ INCIDENCIAS = [
                  "pulsa aunque esté fuera de vista.",
          causa="La tabla de pedidos del panel tiene 6 columnas y solo un contenedor con desplazamiento horizontal.",
          correccion="Bajo 768 px cada pedido se muestra como tarjeta (etiqueta por campo, botón a todo el ancho): custom.css y admin.js.",
-         version="(commit de esta corrección)", nueva="MANUAL02 · M08 (pendiente)",
-         regresion="Repetir P13/P14 automáticos (RUN03) y M08 manual.", estado="Corregida; revalidación pendiente"),
+         version="80aabca", nueva="MANUAL02 · M08 aprobada (tarjetas; botón visible y funcional)",
+         regresion="Repetir P13/P14 automáticos (RUN03) y M08 manual.", estado="Cerrada en dispositivo real; regresión automática RUN03 pendiente"),
     dict(id="INC-06", origen="MANUAL01 · M06 (MANUAL01-M06-E01)", tipo="Defecto del sistema (mensaje de error)",
          impacto="Bajo: el dato inválido se rechaza y la base no cambia (control correcto), pero el cliente ve «La solicitud no "
                  "cumple el contrato.» sin saber qué corregir. P11 lo aprobó porque su criterio solo exigía «un mensaje».",
          causa="pedidos.js mostraba el mensaje genérico del gateway e ignoraba error.details (campo inválido).",
          correccion="pedidos.js traduce los detalles por campo (teléfono, nombre, dirección) a un mensaje con el formato esperado.",
-         version="(commit de esta corrección)", nueva="MANUAL02 · M06 (pendiente)",
+         version="80aabca", nueva="MANUAL02 · M06 aprobada (mensaje por campo)",
          regresion="Repetir P11 (RUN03) y M06 manual. Lección: el criterio CA11 debería exigir un mensaje que indique el campo.",
-         estado="Corregida; revalidación pendiente"),
+         estado="Cerrada en dispositivo real; regresión automática RUN03 pendiente"),
 ]
 
 
@@ -390,7 +391,7 @@ def main():
             [[k, d["titulo"], d["flujo"], ", ".join(d["ca"]), d["tipo"], d["vistas"], d["pre"], d["pasos"], d["esperado"], d["verificacion"], d["restauracion"]]
              for k, d in P.PRUEBAS.items()]) + "\n")
     a("**Protocolo manual en teléfono real:** `protocolo-responsivo-manual.md`; resultados en "
-      "`validacion/ejecuciones/MANUAL01/ejecucion.md` (5 aprobadas, 2 fallidas, 1 no ejecutada de 8).\n")
+      "`validacion/ejecuciones/MANUAL01/` (5 aprobadas, 2 fallidas, 1 no ejecutada de 8) y `MANUAL02/` (revalidación: 3 de 3; consolidado 8 de 8).\n")
     a("**Cambios del protocolo después de ejecutar** (no se eliminó ningún criterio):\n")
     a(tabla(["Versión", "Fecha", "Commit", "Cambio", "Motivo", "Repetir"],
             [[c["version"], c["fecha"], c["commit"], c["cambio"], c["motivo"], ", ".join(c["repetir"]) or "—"] for c in P.CAMBIOS_PROTOCOLO]) + "\n")

@@ -129,4 +129,4 @@ validacion/ejecuciones/RUN02/evidencias/RUN02-P11M-E*
 validacion/ejecuciones/RUN02/evidencias/RUN02-P12E-E*
 validacion/ejecuciones/RUN02/evidencias/RUN02-P12M-E*
 validacion/ejecuciones/RUN02/evidencias/RUN02-P14E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P14M-E*","Parcialmente demostrado — Los 9 recorridos con vista móvil se aprobaron con emulación Pixel 7 (412×915). En un teléfono real (MANUAL01) 5 de 8 pasos se aprobaron; se encontraron 2 defectos que la emulación no detectó (INC-05 panel, INC-06 mensaje).",Un solo teléfono Android con Chrome; correcciones aún sin revalidar en dispositivo.
+validacion/ejecuciones/RUN02/evidencias/RUN02-P14M-E*","Demostrado — Los 9 recorridos con vista móvil se aprobaron con emulación Pixel 7 (412×915). En un teléfono real, el protocolo manual encontró 2 defectos que la emulación no detectó (INC-05, INC-06); tras corregirlos, los 8 pasos quedaron aprobados (MANUAL01 + MANUAL02), por HTTP y por el borde HTTPS.",Un solo teléfono Android con Chrome; otros navegadores (Safari/iOS) no probados.
