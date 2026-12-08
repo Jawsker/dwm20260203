@@ -125,11 +125,15 @@ Capturas del sitio funcionando: `docs/evidencia/capturas/`.
 |---|---|
 | Servicios, reglas de seguridad, token Bearer y mensajería STOMP (`pytest`) | 41 de 41 pruebas OK |
 | Sitio completo en navegador (Playwright) | 20 de 20 OK, con capturas |
-| Carga (25 usuarios simultáneos) | todos los tiempos dentro de los objetivos, 0 errores |
+| Carga (25 usuarios simultáneos, entorno local) | todos los tiempos dentro de los objetivos, 0 errores |
+| **Reentrega:** mismas pruebas contra Docker, MongoDB, Vault, RabbitMQ y TLS reales | **48 de 48 OK** (`docs/evidencia/real/`) |
+| **Reentrega:** compra y administración desde el navegador con servicios reales | RUN01 24/26 (defecto P10 encontrado) → corregido → **RUN02 26/26** |
+| **Reentrega:** persistencia (reiniciar MongoDB, bajar y subir todo) y aislamiento (puertos y Vault) | OK |
+| **Reentrega:** carga real por HTTPS en 2 vCPU compartidas | 0 errores; solo el panel cumple el p95 objetivo (CPU saturada, ver Módulo 9) |
 
-**No probado:** `docker compose`, el modo `--real`, Vault real, MongoDB real y RabbitMQ no los pude ejecutar en mi entorno de desarrollo (la mensajería se probó con un broker STOMP en memoria). Las pruebas usaron una base en memoria y un Vault simulado, así que la persistencia real y el arranque con contenedores están sin verificar (la lista para comprobarlo está en el Módulo 10). El proveedor de pagos es un **sandbox simulado**; su firma sí funciona como la de uno real.
+**Entrega original:** las pruebas usaron base en memoria y Vault simulado. **En la reentrega** todo se ejecutó sobre el sistema real (tabla anterior; reproducir con `bash scripts/validar_real.sh "Nombre"`). El proveedor de pagos sigue siendo un **sandbox simulado**; su firma funciona como la de uno real. Vault corre en modo desarrollo.
 
-**Límites conocidos:** el limitador de peticiones sirve para una sola instancia del gateway, no configuré HTTPS (en producción iría detrás de un proxy con TLS) y las mediciones son de un entorno de desarrollo.
+**Límites conocidos:** el limitador de peticiones sirve para una sola instancia del gateway, HTTPS está en el borde (Caddy) pero no entre servicios, y las mediciones son de un entorno de desarrollo.
 
 ## Uso de IA: prompts utilizados y resultados (APA 7)
 

@@ -31,14 +31,22 @@
 | B6 | Sin administración de inventario | Pantalla de inventario con roles (S21–S24) |
 | B7 | Datos se insertaban sin cuidado de XSS | Todo dato del servidor se inserta con `textContent`; no hay `innerHTML` con datos |
 
+## Validación sobre el sistema real (reentrega)
+
+**Reentrega (08-12-2026): validación sobre infraestructura real.** En un GitHub Codespace (2 vCPU, Docker 29.9) se levantó el `docker compose` completo: 12 contenedores, **MongoDB 7 real** con volumen, **Vault real** con política por servicio, **RabbitMQ real** y un **borde HTTPS (Caddy, TLS 1.2/1.3)** delante del sitio y del gateway. Sobre ese sistema:
+
+* **Pruebas automáticas:** las mismas pruebas, ahora contra los contenedores por HTTPS: **48 aprobadas, 0 fallidas** (3 omitidas: las del broker en memoria, reemplazadas por 3 con RabbitMQ real). Incluyen persistencia (reiniciar MongoDB y bajar/subir todo sin perder pedidos, sesión ni perfil), aislamiento (puertos internos inaccesibles desde fuera; el token de Vault de `orders` recibe 403 al pedir secretos de otros servicios) y TLS (certificado válido, HSTS, cookie `Secure`). Evidencia: `docs/evidencia/real/` (`junit.xml`, `pytest-salida.txt`, `entorno.txt`).
+* **Compra desde el navegador con los servicios reales:** 26 recorridos (escritorio y móvil) en `validacion/ejecuciones/`. **RUN01:** 24 de 26; reveló un defecto real (P10: con la sesión vencida la interfaz no abría el acceso) y una prueba mal planteada (P05). Se corrigieron y **RUN02: 26 de 26**.
+* **Carga real:** `docs/evidencia/real/carga-real.md` (ver Módulo 9).
+
 ## Limitaciones declaradas (lo que NO se ejecutó o NO se afirma)
 
-* **Docker, Vault y MongoDB reales no se ejecutaron en el entorno de desarrollo** (el entorno no tenía demonio de Docker ni acceso para descargar los binarios). El `docker-compose.yml` fue validado sintácticamente con `docker compose config`. Todas las pruebas se ejecutaron con **procesos reales** de cada servicio, pero la base fue **mongomock en memoria** y el cliente de Vault se probó contra un **servidor Vault KV v2 falso**. Por tanto, la persistencia real y el arranque con contenedores están **sin probar**; deben comprobarse en la máquina de demostración con la lista del Módulo 10.
+* **Entrega original:** las pruebas usaron mongomock y un Vault simulado. **Superado en la reentrega:** todo se repitió con Docker, MongoDB, Vault y RabbitMQ reales (sección anterior). Vault corre en **modo desarrollo** (secretos en memoria, regenerados al arrancar por `bootstrap`); en producción iría con almacenamiento persistente y desellado.
 * El proveedor de pagos es un **sandbox simulado** dentro de `payments` (no hay cuenta real); su protocolo de firma sí es el que se usaría con uno real.
 * **Diagramas:** se entregan en formato editable (Mermaid `.mmd`, texto) y como imagen `.png`, en `docs/diagramas/`.
 * El limitador de solicitudes es en memoria de proceso: válido para **una instancia** de gateway.
-* **No se configuró TLS** (el enunciado lo pide para credenciales y datos restringidos): en producción va un proxy con HTTPS y `LR_COOKIE_SECURE=1`; está declarado como límite en el Módulo 10.
-* Las mediciones de carga son de un entorno de desarrollo (2 vCPU, base en memoria), no de producción.
+* **TLS:** implementado en el borde (Caddy con certificado de una autoridad local, `tls internal`) y probado; en producción se usaría un certificado público. Entre servicios dentro de la red privada de Docker el tráfico sigue en HTTP (sin mTLS).
+* Las mediciones de carga son de entornos de desarrollo (2 vCPU), no de producción; la medición real comparte CPU entre 12 contenedores y el generador.
 * Los usuarios y datos de prueba son **ficticios**; ninguna contraseña está en el repositorio (se generan en `deploy/.env`, que no se versiona).
 
 ---
@@ -1647,6 +1655,8 @@ Medición en entorno de desarrollo (2 vCPU, base en memoria; método y limitacio
 
 Todos los objetivos se cumplen con 0 errores. El tráfico proyectado (≈ una solicitud cada pocos segundos en el pico) es muy inferior al medido (cientos por segundo en lectura). El panel es lineal en el número de pedidos: 5 000 pedidos ≈ 25 días de operación; el año completo (~73 000) es una **extrapolación NO medida**.
 
+**Medición repetida sobre el sistema real (reentrega, `docs/evidencia/real/carga-real.md`).** Mismo método, pero por HTTPS a través de Caddy, con MongoDB, Vault y RabbitMQ reales y **12 contenedores más el generador en las mismas 2 vCPU**: 0 errores en 1 275 solicitudes; p95 catálogo 774 ms, GraphQL 2 372 ms, crear pedido 1 590 ms, pagar 1 376 ms, confirmar pago 3 065 ms; panel con 5 030 pedidos 112 ms. **Solo el panel cumple su objetivo.** La causa medida es CPU: la suma de uso llegó a 196 % de 200 % disponible (`docker stats`), es decir, la máquina estaba saturada, no un servicio en particular ni el transporte. Aun así el sistema sostuvo ~60 lecturas/s y ~6 compras completas/s, muy por encima del tráfico proyectado (una solicitud cada pocos segundos en el pico). Conclusión: los objetivos de latencia no se verifican con 25 clientes en 2 vCPU compartidas; para afirmarlos hace falta medir con el generador en otra máquina y más CPU. Esto **refuerza** la decisión: el costo está en el cómputo de cada servicio, que gRPC no elimina.
+
 **gRPC** reduce latencia/serialización en llamadas internas de alto volumen; aquí cada pedido implica pocas llamadas internas y el tiempo se reparte entre varias, sin un cuello de botella de transporte que justifique perder la simplicidad de depuración (JSON legible, mismos errores y correlación) y añadir contratos `.proto`, generación de código y balanceo HTTP/2.
 
 **Analítica separada** se justificaría por consultas históricas pesadas, cruces multi-fuente o impacto en la base transaccional. Hoy no ocurre: una sola consulta agregada sobre un volumen pequeño.
@@ -1810,9 +1820,19 @@ Evidencia equivalente ya capturada: `docs/evidencia/capturas/` y `resultados-nav
 * **Persistencia, esquema y datos de prueba:** MongoDB real en el despliegue (volumen `mongo-data`); los servicios crean sus **índices al arrancar** (colecciones sin esquema fijo; la validación está en el servicio); los datos de prueba se crean con `LR_SEED=1` (productos de `catalogo.json` y 5 usuarios ficticios). Dependencias con **versiones fijadas** en `apigateway/requirements.txt`; variables en `deploy/.env.example` sin valores reales.
 * **Pruebas gRPC/analíticas:** no aplican (ver ADR del Módulo 9).
 
+## Validación sobre el sistema real (reentrega)
+
+**Reentrega (08-12-2026): validación sobre infraestructura real.** En un GitHub Codespace (2 vCPU, Docker 29.9) se levantó el `docker compose` completo: 12 contenedores, **MongoDB 7 real** con volumen, **Vault real** con política por servicio, **RabbitMQ real** y un **borde HTTPS (Caddy, TLS 1.2/1.3)** delante del sitio y del gateway. Sobre ese sistema:
+
+* **Pruebas automáticas:** las mismas pruebas, ahora contra los contenedores por HTTPS: **48 aprobadas, 0 fallidas** (3 omitidas: las del broker en memoria, reemplazadas por 3 con RabbitMQ real). Incluyen persistencia (reiniciar MongoDB y bajar/subir todo sin perder pedidos, sesión ni perfil), aislamiento (puertos internos inaccesibles desde fuera; el token de Vault de `orders` recibe 403 al pedir secretos de otros servicios) y TLS (certificado válido, HSTS, cookie `Secure`). Evidencia: `docs/evidencia/real/` (`junit.xml`, `pytest-salida.txt`, `entorno.txt`).
+* **Compra desde el navegador con los servicios reales:** 26 recorridos (escritorio y móvil) en `validacion/ejecuciones/`. **RUN01:** 24 de 26; reveló un defecto real (P10: con la sesión vencida la interfaz no abría el acceso) y una prueba mal planteada (P05). Se corrigieron y **RUN02: 26 de 26**.
+* **Carga real:** `docs/evidencia/real/carga-real.md` (ver Módulo 9).
+
+Reproducir: `bash scripts/validar_real.sh "Nombre"` en un Codespace (≈ 30 min).
+
 ## Límites declarados de esta entrega
 
-* **TLS:** las comunicaciones del entorno de desarrollo y del compose van en HTTP dentro de la red privada; el enunciado pide TLS para credenciales y datos restringidos. En producción debe ir un proxy con HTTPS delante del gateway (`LR_COOKIE_SECURE=1`) y TLS/mTLS entre servicios; **no está implementado ni probado** aquí.
-* **Docker, Vault y MongoDB reales:** no se ejecutaron en el entorno de desarrollo (ver portada y lista de comprobación); las pruebas usan procesos reales de cada servicio con base en memoria y un Vault simulado.
+* **TLS:** borde HTTPS con Caddy probado (`tests/test_96_tls_real.py`); entre servicios, HTTP dentro de la red privada (sin mTLS).
+* **Docker, Vault y MongoDB reales:** ejecutados y validados en la reentrega (`scripts/validar_real.sh`: 48/48 pruebas, RUN02 26/26). Vault en modo desarrollo.
 * **Proveedor de pagos:** adaptador de prueba que conserva contrato, autenticación (firma) y transiciones, como pide el enunciado.
 * **Retención de mensajes de contacto:** sin purga automática (Módulo 7).
