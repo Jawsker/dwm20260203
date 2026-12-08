@@ -21,8 +21,9 @@ sys.path.insert(0, str(HERE))
 import protocolo as P  # noqa: E402
 
 OUT = ROOT / "docs" / "unidad3"
-FINAL, BASE_RUN = "RUN02", "RUN01"
-VERSION_FINAL = "60193fc"   # código evaluado en RUN02 (b446ebb = 60193fc + archivos de evidencia)
+FINAL, BASE_RUN = "RUN03", "RUN01"
+INTERMEDIAS = ["RUN02"]
+VERSION_FINAL = "06294a2"   # commit limpio de RUN03 (incluye las correcciones INC-01, INC-05 e INC-06)
 
 # ------------------------------------------------------------------ suite automática → requisitos
 # Asignación declarada (cada prueba se nombra por lo que verifica; ver tests/).
@@ -129,7 +130,7 @@ CONCLUSIONES = {
                  "manual encontró 2 defectos que la emulación no detectó (INC-05, INC-06); tras corregirlos, los 8 pasos quedaron "
                  "aprobados (MANUAL01 + MANUAL02), por HTTP y por el borde HTTPS.",
             "Un solo teléfono (Samsung Galaxy A15, Android, Chrome); otros navegadores (Safari/iOS) no probados.", "Bajo",
-            "Repetir el protocolo manual en un iPhone y la suite de navegador (RUN03) como regresión."),
+            "Repetir el protocolo manual en un iPhone (Safari)."),
 }
 
 INCIDENCIAS = [
@@ -168,15 +169,15 @@ INCIDENCIAS = [
          causa="La tabla de pedidos del panel tiene 6 columnas y solo un contenedor con desplazamiento horizontal.",
          correccion="Bajo 768 px cada pedido se muestra como tarjeta (etiqueta por campo, botón a todo el ancho): custom.css y admin.js.",
          version="80aabca", nueva="MANUAL02 · M08 aprobada (tarjetas; botón visible y funcional)",
-         regresion="Repetir P13/P14 automáticos (RUN03) y M08 manual.", estado="Cerrada en dispositivo real; regresión automática RUN03 pendiente"),
+         regresion="RUN03 completo 26/26 (P13, P14E/M) y suite real 48/48.", estado="Cerrada (dispositivo real MANUAL02 + regresión automática RUN03 26/26)"),
     dict(id="INC-06", origen="MANUAL01 · M06 (MANUAL01-M06-E01)", tipo="Defecto del sistema (mensaje de error)",
          impacto="Bajo: el dato inválido se rechaza y la base no cambia (control correcto), pero el cliente ve «La solicitud no "
                  "cumple el contrato.» sin saber qué corregir. P11 lo aprobó porque su criterio solo exigía «un mensaje».",
          causa="pedidos.js mostraba el mensaje genérico del gateway e ignoraba error.details (campo inválido).",
          correccion="pedidos.js traduce los detalles por campo (teléfono, nombre, dirección) a un mensaje con el formato esperado.",
          version="80aabca", nueva="MANUAL02 · M06 aprobada (mensaje por campo)",
-         regresion="Repetir P11 (RUN03) y M06 manual. Lección: el criterio CA11 debería exigir un mensaje que indique el campo.",
-         estado="Cerrada en dispositivo real; regresión automática RUN03 pendiente"),
+         regresion="RUN03 completo 26/26 (P11E/M) y suite real 48/48. Lección: el criterio CA11 debería exigir un mensaje que indique el campo.",
+         estado="Cerrada (dispositivo real MANUAL02 + regresión automática RUN03 26/26)"),
 ]
 
 
@@ -230,7 +231,7 @@ def tabla(cab, filas):
 # ------------------------------------------------------------------ generación
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    runs = {rid: cargar_run(rid) for rid in (BASE_RUN, FINAL)}
+    runs = {rid: cargar_run(rid) for rid in [BASE_RUN] + INTERMEDIAS + [FINAL]}
     cons = {rid: por_prueba(r) for rid, r in runs.items()}
     s = suite()
     reqs = list(P.REQUISITOS)
@@ -268,6 +269,10 @@ def main():
          f"Variantes E/M: {var(FINAL,'aprobada')} aprobadas, {var(FINAL,'fallida')} fallidas de {len(runs[FINAL]['resultados'])}."),
         ("Aprobación observada (" + BASE_RUN + ", primera ejecución)", pct(len(apro_b), len(ejec_b)),
          f"Variantes: {var(BASE_RUN,'aprobada')} aprobadas, {var(BASE_RUN,'fallida')} fallidas. Otra versión: no se suma con {FINAL}."),
+        ("Aprobación observada (RUN02, intermedia)", pct(sum(1 for p in pruebas if cons["RUN02"].get(p) == "aprobada"), sum(1 for p in pruebas if cons["RUN02"].get(p) in ("aprobada", "fallida"))),
+         "Versión 60193fc; antes de las correcciones del protocolo manual."),
+        ("Protocolo manual en teléfono real (Samsung Galaxy A15)", "MANUAL01: 5/8 aprobadas (2 fallidas, 1 no ejecutada) · MANUAL02: 3/3 · consolidado 8/8",
+         "Pasos manuales distintos de las pruebas P; no se suman a la aprobación observada."),
         ("Suite automática contra el sistema real", f"{s_ap} aprobadas · {s_fa} fallidas · {s_om} omitidas",
          "Omitidas: broker STOMP en memoria, reemplazado por RabbitMQ real (test_05b)."),
         ("Logro demostrado", pct(len(dem), len(reqs)),
@@ -335,7 +340,7 @@ def main():
     lin = ["# Índice de evidencias (Unidad 3)", "",
            "Toda evidencia tiene un ID `RUNnn-Pnn<vista>-Enn` y su archivo en `validacion/ejecuciones/RUNnn/evidencias/`. "
            "Las solicitudes y respuestas están depuradas (sin contraseñas, cookies, tokens ni firmas).", ""]
-    for rid in (BASE_RUN, FINAL):
+    for rid in runs:
         r = runs[rid]
         lin += [f"## {rid} · commit {r['commit']} · {r['inicio']} → {r['fin']}", "",
                 f"Entorno: {r['entorno']['tipo']} (Codespace {r['entorno'].get('codespace','')}, Docker {r['entorno'].get('docker','')}); "
@@ -411,13 +416,13 @@ def main():
       "`python3 validacion/ejecutar.py --ejecutor \"Nombre\" --restaurar`. Intervención manual: solo el protocolo responsivo en un teléfono real.\n")
 
     a("## 5. Resultados\n")
-    a(f"### Recorridos desde el navegador: {BASE_RUN} (primera ejecución) y {FINAL} (versión final)\n")
+    a(f"### Recorridos desde el navegador: {BASE_RUN} (primera), {', '.join(INTERMEDIAS)} (tras INC-01/02) y {FINAL} (versión final, tras INC-05/06)\n")
     fr = []
     for p in pruebas:
         o = " / ".join(x["observado"] for x in runs[FINAL]["resultados"] if x["prueba"] == p)
-        fr.append([p, P.PRUEBAS[p]["titulo"], P.PRUEBAS[p]["tipo"], P.PRUEBAS[p]["vistas"], base.get(p, "—"), fin.get(p, "—"), o])
-    a(tabla(["Prueba", "Título", "Tipo", "Vistas", BASE_RUN, FINAL, f"Observado en {FINAL}"], fr) + "\n")
-    for rid in (BASE_RUN, FINAL):
+        fr.append([p, P.PRUEBAS[p]["titulo"], P.PRUEBAS[p]["tipo"], P.PRUEBAS[p]["vistas"]] + [cons[rid].get(p, "—") for rid in runs] + [o])
+    a(tabla(["Prueba", "Título", "Tipo", "Vistas"] + list(runs) + [f"Observado en {FINAL}"], fr) + "\n")
+    for rid in runs:
         r = runs[rid]
         a(f"- **{rid}:** commit registrado `{r['commit']}`, {r['inicio']}, {len(r['resultados'])} variantes: "
           f"{var(rid,'aprobada')} aprobadas, {var(rid,'fallida')} fallidas, {var(rid,'bloqueada')} bloqueadas.")
@@ -494,7 +499,10 @@ def main():
              ["2026-12-08", "Primera ejecución completa", "a3eadf7 (+ evidencias)", "RUN01: 24/26 variantes; suite 46/48"],
              ["2026-12-08", "Corrección INC-01 (P10), criterio INC-02 (P05), entorno INC-03/04", "60193fc", "—"],
              ["2026-12-08", "Revalidación completa (regresión)", "60193fc (b446ebb con evidencias)", "RUN02: 26/26; suite 48/48"],
-             ["2026-12-08", "Protocolo 1.1 registrado y expediente generado", "(este)", "—"]]), "",
+             ["2026-12-08", "Protocolo 1.1 registrado y expediente generado", "b1f5fff", "—"],
+             ["2026-12-08", "Protocolo manual en Samsung Galaxy A15", "60193fc (código)", "MANUAL01: 5/8; INC-05 e INC-06"],
+             ["2026-12-08", "Corrección INC-05 (panel en tarjetas) e INC-06 (mensaje por campo)", "80aabca", "MANUAL02: 3/3 (consolidado 8/8)"],
+             ["2026-12-08", "Regresión completa sobre la versión final", "06294a2 (commit limpio)", "RUN03: 26/26; suite 48/48"]]), "",
          "## Historial de cambios (git, carpeta evaluacion2)", "",
          tabla(["Commit", "Fecha", "Mensaje"], [l.split("|", 2) for l in log]), "",
          "## Contribuciones", "", "Matías Palma Santana — único integrante: todas las tareas, commits y ejecuciones (campo «ejecutor» de cada "

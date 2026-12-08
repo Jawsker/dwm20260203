@@ -10,12 +10,17 @@
 | 2026-12-08 | Primera ejecución completa | a3eadf7 (+ evidencias) | RUN01: 24/26 variantes; suite 46/48 |
 | 2026-12-08 | Corrección INC-01 (P10), criterio INC-02 (P05), entorno INC-03/04 | 60193fc | — |
 | 2026-12-08 | Revalidación completa (regresión) | 60193fc (b446ebb con evidencias) | RUN02: 26/26; suite 48/48 |
-| 2026-12-08 | Protocolo 1.1 registrado y expediente generado | (este) | — |
+| 2026-12-08 | Protocolo 1.1 registrado y expediente generado | b1f5fff | — |
+| 2026-12-08 | Protocolo manual en Samsung Galaxy A15 | 60193fc (código) | MANUAL01: 5/8; INC-05 e INC-06 |
+| 2026-12-08 | Corrección INC-05 (panel en tarjetas) e INC-06 (mensaje por campo) | 80aabca | MANUAL02: 3/3 (consolidado 8/8) |
+| 2026-12-08 | Regresión completa sobre la versión final | 06294a2 (commit limpio) | RUN03: 26/26; suite 48/48 |
 
 ## Historial de cambios (git, carpeta evaluacion2)
 
 | Commit | Fecha | Mensaje |
 |---|---|---|
+| bafb2d8 | 2026-12-08 | Resultados de la validación sobre el sistema real (2026-12-08) |
+| 06294a2 | 2026-12-08 | Protocolo manual: dispositivo Samsung Galaxy A15 |
 | caa8427 | 2026-12-08 | MANUAL02: revalidación en teléfono real de INC-05 e INC-06 (8/8 consolidado) |
 | 83447b9 | 2026-12-08 | MANUAL01: versión registrada correctamente |
 | 80aabca | 2026-12-08 | Móvil real (MANUAL01): panel como tarjetas en pantallas angostas (INC-05) y mensaje de perfil por campo (INC-06) |

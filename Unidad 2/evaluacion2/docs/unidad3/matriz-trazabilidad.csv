@@ -1,33 +1,33 @@
-﻿Requisito,Descripción,Flujo,Pantalla,Rol,Servicio o integración,Criterio(s),Prueba(s) de interfaz,Pruebas automáticas (sistema real),Ejecución RUN01,Ejecución RUN02,Evidencias,Conclusión,Límite de validez
+﻿Requisito,Descripción,Flujo,Pantalla,Rol,Servicio o integración,Criterio(s),Prueba(s) de interfaz,Pruebas automáticas (sistema real),Ejecución RUN01,Ejecución RUN03,Evidencias,Conclusión,Límite de validez
 R01,Ver el catálogo con precios y disponibilidad vigentes,F01,productos.php,"visitante, cliente",Frontend → Gateway (HTTP/JSON) → inventory,"CA01, CA02","P01, P02","test_V1_acceso_anonimo_al_catalogo
-test_filtros_del_catalogo_texto_y_disponibilidad","P01: aprobada, P02: aprobada","P01: aprobada, P02: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P01E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P01M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P02E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P02M-E*
+test_filtros_del_catalogo_texto_y_disponibilidad","P01: aprobada, P02: aprobada","P01: aprobada, P02: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P01E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P01M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P02E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P02M-E*
 docs/evidencia/real/junit.xml","Demostrado — El catálogo de la pantalla coincide con la API en nombre y precio (12 productos), en escritorio y móvil.",Datos sintéticos (12 productos).
-R02,Filtrar el catálogo por categoría y texto,F01,productos.php,"visitante, cliente",Frontend → Gateway (HTTP/JSON) → inventory,"CA01, CA02","P01, P02",test_filtros_del_catalogo_texto_y_disponibilidad,"P01: aprobada, P02: aprobada","P01: aprobada, P02: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P01E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P01M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P02E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P02M-E*
+R02,Filtrar el catálogo por categoría y texto,F01,productos.php,"visitante, cliente",Frontend → Gateway (HTTP/JSON) → inventory,"CA01, CA02","P01, P02",test_filtros_del_catalogo_texto_y_disponibilidad,"P01: aprobada, P02: aprobada","P01: aprobada, P02: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P01E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P01M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P02E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P02M-E*
 docs/evidencia/real/junit.xml",Demostrado — El filtro por categoría muestra solo esa categoría; el filtro por texto y disponibilidad se verificó en la API.,"Filtro por texto validado solo en la API, no en la pantalla."
 R03,Crear un pedido con precios y total calculados por el servidor,F03,productos.php,cliente,Frontend → Gateway → orders → inventory,"CA03, CA05, CA06","P03, P05, P06","test_flujo_completo_pedido_pago_y_preparacion
 test_stock_insuficiente_y_validaciones_del_pedido
 test_idempotency_key_no_duplica_pedidos
 test_datos_sobreviven_al_reinicio_de_mongodb
-test_datos_sobreviven_a_bajar_y_subir_todo","P03: aprobada, P05: fallida, P06: aprobada","P03: aprobada, P05: aprobada, P06: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P03E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P03M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P05E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P06E-E*
+test_datos_sobreviven_a_bajar_y_subir_todo","P03: aprobada, P05: fallida, P06: aprobada","P03: aprobada, P05: aprobada, P06: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P03E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P03M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P05E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P06E-E*
 docs/evidencia/real/junit.xml",Demostrado — El pedido se crea con precios del servidor; el navegador envía solo ids y cantidades; la base guarda el mismo total; un reintento con la misma Idempotency-Key no duplica.,Un solo cliente por prueba de interfaz; concurrencia solo en la API.
 R04,Reservar stock sin sobreventa y liberarlo al cancelar o vencer,F03,productos.php,cliente,Frontend → Gateway → orders → inventory,"CA03, CA05, CA06","P03, P05, P06","test_flujo_completo_pedido_pago_y_preparacion
 test_cancelar_libera_el_stock
 test_stock_insuficiente_y_validaciones_del_pedido
 test_concurrencia_no_se_vende_mas_de_lo_que_hay
 test_expiracion_libera_stock_y_pago_tardio_requiere_reembolso
-test_stock_fisico_no_baja_de_lo_reservado","P03: aprobada, P05: fallida, P06: aprobada","P03: aprobada, P05: aprobada, P06: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P03E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P03M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P05E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P06E-E*
+test_stock_fisico_no_baja_de_lo_reservado","P03: aprobada, P05: fallida, P06: aprobada","P03: aprobada, P05: aprobada, P06: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P03E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P03M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P05E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P06E-E*
 docs/evidencia/real/junit.xml",Demostrado — Sin stock suficiente se rechaza (409) sin reservar; la concurrencia no sobrevende; cancelar y vencer liberan stock.,"Concurrencia probada con hilos desde una máquina, no con usuarios reales simultáneos."
 R05,Pagar; el pedido queda pagado solo por un resultado firmado del proveedor,"F04, F12",(sin pantalla); pago.php,cliente; sistema,Frontend → Gateway → orders → payments → (webhook firmado) → orders → inventory; orders → STOMP (/queue/pedidos) → consumidor,"CA04, CA07","P04, P07","test_V6_confirmar_pago_con_datos_alterados
 test_flujo_completo_pedido_pago_y_preparacion
@@ -36,9 +36,9 @@ test_expiracion_libera_stock_y_pago_tardio_requiere_reembolso
 test_pedido_pagado_publica_evento_en_rabbitmq_sin_datos_personales
 test_rabbitmq_rechaza_credencial_incorrecta
 test_rabbitmq_detenido_no_afecta_el_pago
-test_datos_sobreviven_al_reinicio_de_mongodb","P04: aprobada, P07: aprobada","P04: aprobada, P07: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P04E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P04M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P07E-E*
+test_datos_sobreviven_al_reinicio_de_mongodb","P04: aprobada, P07: aprobada","P04: aprobada, P07: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P04E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P04M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P07E-E*
 docs/evidencia/real/junit.xml","Demostrado — El pedido queda pagado solo tras el resultado firmado: «Pagado» en pantalla, en la base, al recargar y en sesión nueva; un rechazo deja el pedido pendiente; una firma falsa recibe 401; el aviso por RabbitMQ no lleva datos personales.","Proveedor de pagos SANDBOX (doble de prueba): se concluye sobre el contrato simulado, no sobre un proveedor real."
 R06,"Crear cuenta, iniciar y cerrar sesión de forma segura",F02,modal de acceso (todas),"visitante, cliente",Frontend → Gateway → auth (+clients en registro),"CA09, CA10","P09, P10","test_V2_operacion_protegida_sin_sesion
 test_V2b_cookie_invalida_es_401
@@ -49,27 +49,27 @@ test_csrf_origen_y_tipo_de_contenido
 test_tls_certificado_valido_y_cabeceras
 test_tls_rechaza_certificado_no_confiable_y_texto_plano
 test_cookie_de_sesion_secure_por_tls
-test_datos_sobreviven_al_reinicio_de_mongodb","P09: aprobada, P10: fallida","P09: aprobada, P10: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P09E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P09M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P10E-E*
+test_datos_sobreviven_al_reinicio_de_mongodb","P09: aprobada, P10: fallida","P09: aprobada, P10: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P09E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P09M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P10E-E*
 docs/evidencia/real/junit.xml","Demostrado — Registro, inicio y cierre funcionan; sin sesión o con sesión vencida la API responde 401 y la interfaz pide iniciar sesión (P10 corregido, INC-01); cookie Secure/HttpOnly sobre TLS; bloqueo tras intentos fallidos.","TLS con autoridad local (tls internal), no un certificado público."
 R07,Consultar y cancelar solo los pedidos propios,F05,mis-pedidos.php,cliente,"Frontend → Gateway → graphql → orders, inventory","CA08, CA12, CA13","P08, P12, P15","test_V4_pedido_ajeno_no_devuelve_datos
 test_cancelar_libera_el_stock
 test_agregacion_pedidos_con_productos_vigentes
-test_cliente_ve_solo_lo_suyo_y_no_el_campo_cliente","P08: aprobada, P12: aprobada, P15: aprobada","P08: aprobada, P12: aprobada, P15: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P08E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P08M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P12E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P12M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P15E-E*
+test_cliente_ve_solo_lo_suyo_y_no_el_campo_cliente","P08: aprobada, P12: aprobada, P15: aprobada","P08: aprobada, P12: aprobada, P15: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P08E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P08M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P12E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P12M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P15E-E*
 docs/evidencia/real/junit.xml",Demostrado — Cada cliente ve solo sus pedidos: el pedido ajeno devuelve «no encontrado» sin datos y no cambia.,—
 R08,"Ver, editar y eliminar el perfil propio","F06, F07",mis-pedidos.php; mis-pedidos.php (Mi perfil),cliente,"Frontend → Gateway → auth, clients, orders; Frontend → Gateway → clients",CA11,P11,"test_eliminar_cuenta_borra_perfil_y_anonimiza_pedidos
-test_datos_sobreviven_a_bajar_y_subir_todo",P11: aprobada,P11: aprobada,"validacion/ejecuciones/RUN02/evidencias/RUN02-P11E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P11M-E*
+test_datos_sobreviven_a_bajar_y_subir_todo",P11: aprobada,P11: aprobada,"validacion/ejecuciones/RUN03/evidencias/RUN03-P11E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P11M-E*
 docs/evidencia/real/junit.xml",Demostrado — Un teléfono inválido se rechaza sin tocar la base; uno válido persiste al recargar. La eliminación de cuenta borra el perfil y anonimiza pedidos.,Eliminar cuenta validado solo en la API (es irreversible).
 R09,Personal: ver pedidos y avanzar su estado,F09,admin.php,"personal, administración, auditoría","Frontend → Gateway → graphql → orders, inventory, clients; Gateway → orders (cambio de estado)","CA14, CA15","P13, P14","test_flujo_completo_pedido_pago_y_preparacion
-test_personal_ve_clientes_y_auditoria_no","P13: aprobada, P14: aprobada","P13: aprobada, P14: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P13E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P14E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P14M-E*
+test_personal_ve_clientes_y_auditoria_no","P13: aprobada, P14: aprobada","P13: aprobada, P14: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P13E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P14E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P14M-E*
 docs/evidencia/real/junit.xml","Demostrado — El personal avanza el pedido a «En preparación», la base guarda el historial y la clienta ve el nuevo estado.",Solo se avanzó un paso en la interfaz; los demás pasos y los saltos inválidos (409) se verificaron en la API.
 R10,Personal y administración: inventario y catálogo,F10,admin.php (Inventario),"personal, administración",Frontend → Gateway → inventory,—,—,"test_V3_administracion_con_rol_sin_permiso
 test_panel_de_administracion_y_productos
@@ -79,21 +79,21 @@ R12,Panel de operación agregado (GraphQL),"F05, F09",admin.php; mis-pedidos.php
 test_personal_ve_clientes_y_auditoria_no
 test_panel_operacion_agrega_orders_e_inventory
 test_limites_de_consulta
-test_limite_de_profundidad_graphql","P08: aprobada, P12: aprobada, P13: aprobada, P14: aprobada, P15: aprobada","P08: aprobada, P12: aprobada, P13: aprobada, P14: aprobada, P15: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P08E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P08M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P12E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P12M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P13E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P14E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P14M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P15E-E*
+test_limite_de_profundidad_graphql","P08: aprobada, P12: aprobada, P13: aprobada, P14: aprobada, P15: aprobada","P08: aprobada, P12: aprobada, P13: aprobada, P14: aprobada, P15: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P08E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P08M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P12E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P12M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P13E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P14E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P14M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P15E-E*
 docs/evidencia/real/junit.xml","Demostrado — El panel y Mis pedidos se arman con una consulta GraphQL que agrega orders, inventory y clients; consultas que exceden límites se rechazan sin datos.",Volumen de 5 000 pedidos sintéticos.
 R13,Altas de personal solo por administración,F11,(solo API),administración,Gateway → auth,—,—,"test_V3_administracion_con_rol_sin_permiso
 test_panel_de_administracion_y_productos",—,—,docs/evidencia/real/junit.xml,Demostrado — Solo administración crea cuentas del personal; un cliente recibe 403 (API).,Sin pantalla por diseño; no se probó que el personal (staff) reciba 403 al crear usuarios.
 R14,Sin acceso directo a servicios privados; identidad de servicio por arista,F13,(sin pantalla),sistema,Servicio → servicio con clave de arista desde Vault,"CA16, CA17","P16, P17","test_V5_acceso_directo_al_backend_sin_identidad
 test_rutas_inexistentes_y_verbos_no_permitidos
-test_limite_de_profundidad_graphql","P16: aprobada, P17: aprobada","P16: aprobada, P17: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P16E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P17--E*
+test_limite_de_profundidad_graphql","P16: aprobada, P17: aprobada","P16: aprobada, P17: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P16E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P17--E*
 docs/evidencia/real/junit.xml",Demostrado — Los puertos internos no son accesibles desde fuera; una clave de servicio falsa recibe 401 y queda registrada; sin identidad de servicio no hay acceso.,—
 R15,"Secretos en gestor, rotables y con degradación segura",F13,(sin pantalla),sistema,Servicio → servicio con clave de arista desde Vault,"CA16, CA17","P16, P17","test_los_logs_no_contienen_credenciales_ni_datos_personales
 test_lee_secreto_con_token_del_servicio_y_cachea
@@ -102,31 +102,31 @@ test_gestor_caido_usa_ultimo_valor_conocido_y_luego_falla_cerrado
 test_politicas_generadas_por_servicio
 test_datos_sobreviven_a_bajar_y_subir_todo
 test_politica_de_vault_minimo_privilegio_real
-test_servicio_sin_token_no_lee_secretos","P16: aprobada, P17: aprobada","P16: aprobada, P17: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P16E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P17--E*
+test_servicio_sin_token_no_lee_secretos","P16: aprobada, P17: aprobada","P16: aprobada, P17: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P16E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P17--E*
 docs/evidencia/real/junit.xml","Parcialmente demostrado — Cada servicio lee de Vault solo sus secretos (403 para los ajenos), sin token no lee nada; los logs no contienen credenciales.","Vault en modo desarrollo; la rotación y la caída del gestor se probaron con el cliente contra un Vault simulado, no contra el real."
 R16,Degradación controlada ante caída de dependencias y recuperación,"F01, F05",mis-pedidos.php; productos.php,"cliente; visitante, cliente","Frontend → Gateway (HTTP/JSON) → inventory; Frontend → Gateway → graphql → orders, inventory","CA02, CA13","P02, P15","test_rabbitmq_detenido_no_afecta_el_pago
 test_inventory_caido_degrada_de_forma_controlada
 test_orders_caido_da_503_y_se_recupera
-test_auth_caido_falla_cerrado","P02: aprobada, P15: aprobada","P02: aprobada, P15: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P02E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P02M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P15E-E*
+test_auth_caido_falla_cerrado","P02: aprobada, P15: aprobada","P02: aprobada, P15: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P02E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P02M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P15E-E*
 docs/evidencia/real/junit.xml",Demostrado — Con inventory detenido el catálogo muestra error con «Reintentar» y Mis pedidos sigue mostrando estados con aviso; al volver el servicio se recupera; auth caído falla cerrado; RabbitMQ caído no afecta el pago.,"Caídas provocadas deteniendo contenedores, no fallos parciales (latencia, red intermitente)."
-R17,La interfaz funciona en escritorio y móvil contra el mismo backend,"F01, F02, F03, F04, F05, F06, F09",admin.php; mis-pedidos.php; mis-pedidos.php (Mi perfil); modal de acceso (todas); pago.php; productos.php,"cliente; personal, administración, auditoría; visitante, cliente","Frontend → Gateway (HTTP/JSON) → inventory; Frontend → Gateway → auth (+clients en registro); Frontend → Gateway → clients; Frontend → Gateway → graphql → orders, inventory; Frontend → Gateway → graphql → orders, inventory, clients; Gateway → orders (cambio de estado); Frontend → Gateway → orders → inventory; Frontend → Gateway → orders → payments → (webhook firmado) → orders → inventory","CA01, CA02, CA03, CA04, CA08, CA09, CA11, CA12, CA14","P01, P02, P03, P04, P08, P09, P11, P12, P14",—,"P01: aprobada, P02: aprobada, P03: aprobada, P04: aprobada, P08: aprobada, P09: aprobada, P11: aprobada, P12: aprobada, P14: aprobada","P01: aprobada, P02: aprobada, P03: aprobada, P04: aprobada, P08: aprobada, P09: aprobada, P11: aprobada, P12: aprobada, P14: aprobada","validacion/ejecuciones/RUN02/evidencias/RUN02-P01E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P01M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P02E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P02M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P03E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P03M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P04E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P04M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P08E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P08M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P09E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P09M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P11E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P11M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P12E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P12M-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P14E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P14M-E*","Demostrado — Los 9 recorridos con vista móvil se aprobaron con emulación Pixel 7 (412×915). En un teléfono real, el protocolo manual encontró 2 defectos que la emulación no detectó (INC-05, INC-06); tras corregirlos, los 8 pasos quedaron aprobados (MANUAL01 + MANUAL02), por HTTP y por el borde HTTPS.","Un solo teléfono (Samsung Galaxy A15, Android, Chrome); otros navegadores (Safari/iOS) no probados."
+R17,La interfaz funciona en escritorio y móvil contra el mismo backend,"F01, F02, F03, F04, F05, F06, F09",admin.php; mis-pedidos.php; mis-pedidos.php (Mi perfil); modal de acceso (todas); pago.php; productos.php,"cliente; personal, administración, auditoría; visitante, cliente","Frontend → Gateway (HTTP/JSON) → inventory; Frontend → Gateway → auth (+clients en registro); Frontend → Gateway → clients; Frontend → Gateway → graphql → orders, inventory; Frontend → Gateway → graphql → orders, inventory, clients; Gateway → orders (cambio de estado); Frontend → Gateway → orders → inventory; Frontend → Gateway → orders → payments → (webhook firmado) → orders → inventory","CA01, CA02, CA03, CA04, CA08, CA09, CA11, CA12, CA14","P01, P02, P03, P04, P08, P09, P11, P12, P14",—,"P01: aprobada, P02: aprobada, P03: aprobada, P04: aprobada, P08: aprobada, P09: aprobada, P11: aprobada, P12: aprobada, P14: aprobada","P01: aprobada, P02: aprobada, P03: aprobada, P04: aprobada, P08: aprobada, P09: aprobada, P11: aprobada, P12: aprobada, P14: aprobada","validacion/ejecuciones/RUN03/evidencias/RUN03-P01E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P01M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P02E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P02M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P03E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P03M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P04E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P04M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P08E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P08M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P09E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P09M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P11E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P11M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P12E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P12M-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P14E-E*
+validacion/ejecuciones/RUN03/evidencias/RUN03-P14M-E*","Demostrado — Los 9 recorridos con vista móvil se aprobaron con emulación Pixel 7 (412×915). En un teléfono real, el protocolo manual encontró 2 defectos que la emulación no detectó (INC-05, INC-06); tras corregirlos, los 8 pasos quedaron aprobados (MANUAL01 + MANUAL02), por HTTP y por el borde HTTPS.","Un solo teléfono (Samsung Galaxy A15, Android, Chrome); otros navegadores (Safari/iOS) no probados."
