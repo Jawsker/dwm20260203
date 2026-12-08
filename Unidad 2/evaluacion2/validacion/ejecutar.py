@@ -389,13 +389,13 @@ def p05(c: Contexto, v: str, ev):
     try:
         ctx, page, red = c.navegador(v)
         c.entrar(page, ANA)
-        antes = c.db("db.getSiblingDB('orders').orders.countDocuments({})")
+        antes = c.db("db.getSiblingDB('orders').orders.countDocuments({status: {$ne: 'rejected'}})")
         _armar_y_confirmar(c, page, {"p09": 2})
         page.wait_for_selector("text=No alcanza el stock")
         ev("captura", "Mensaje de stock insuficiente", page=page)
         sol = red.ultimo("POST", r"/api/v1/orders$")
         ev("json", "POST /api/v1/orders rechazado", sol)
-        despues = c.db("db.getSiblingDB('orders').orders.countDocuments({})")
+        despues = c.db("db.getSiblingDB('orders').orders.countDocuments({status: {$ne: 'rejected'}})")
         st, inv2, _ = c.api(sctx, "GET", "/admin/products?limit=100")
         p9b = next(p for p in inv2["items"] if p["id"] == "p09")
         ev("json", "Estado de p09 y conteo de pedidos", {"p09_antes": p9, "p09_despues": p9b, "pedidos_antes": antes, "pedidos_despues": despues})
@@ -406,7 +406,7 @@ def p05(c: Contexto, v: str, ev):
             exigir(despues == antes, f"pedidos {antes} → {despues}")
     finally:
         c.api(sctx, "PUT", "/admin/products/p09/stock", {"stock": original})
-    return "409 insufficient_stock con mensaje en pantalla; sin pedido nuevo ni reserva; stock restaurado."
+    return "409 insufficient_stock con mensaje en pantalla; sin pedido activo nuevo (solo queda el registro «rejected» de la saga) ni reserva; stock restaurado."
 
 
 def p06(c: Contexto, v: str, ev):

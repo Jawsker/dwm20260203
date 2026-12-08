@@ -18,3 +18,8 @@ services:
   auth:
     environment:
       LR_LOGIN_MAX_FAILS: "5"
+      LR_LOGIN_LOCK_SECONDS: "5"
+
+  frontend:
+    environment:
+      LR_API_BASE: same-origin   # el sitio llama a la API por la misma dirección HTTPS (proxy TLS)

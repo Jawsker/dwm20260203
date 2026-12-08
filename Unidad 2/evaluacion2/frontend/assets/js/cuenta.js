@@ -47,6 +47,14 @@ document.addEventListener('DOMContentLoaded', function () {
         if (m) m.show();
     };
 
+    /* Llamado por api.js ante un 401: solo actúa si la vista creía tener sesión (no molesta a visitantes). */
+    LR.sesionVencida = function () {
+        if (!sesion.user) return;
+        sesion.user = null; sesion.email = null;
+        dibujarCuenta();
+        LR.openLogin('Tu sesión venció. Vuelve a ingresar para continuar; lo que estabas haciendo se mantiene.');
+    };
+
     var ROL = { customer: 'Cliente', staff: 'Personal de tienda', admin: 'Administración', auditor: 'Auditoría' };
 
     function dibujarCuenta() {

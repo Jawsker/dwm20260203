@@ -45,6 +45,8 @@
             return resp.json().catch(function () { return {}; }).then(function (data) {
                 if (!resp.ok) {
                     var e = (data && data.error) || {};
+                    /* Sesión vencida o revocada en medio de una acción: se avisa y se abre el acceso (cuenta.js). */
+                    if (resp.status === 401 && path.indexOf('/auth/') !== 0 && window.LR && LR.sesionVencida) LR.sesionVencida();
                     throw new ApiError(resp.status, e.code || 'http_' + resp.status,
                         e.message || 'Ocurrió un error inesperado.', e.correlation_id, e.details);
                 }

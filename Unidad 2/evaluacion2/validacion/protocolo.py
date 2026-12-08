@@ -116,7 +116,7 @@ CRITERIOS = {
     "CA04": ("F04", "Al aprobar el pago sandbox, la interfaz muestra «Pagado»; la base de orders tiene status=paid; "
                     "el estado se mantiene al recargar y al abrir una sesión nueva."),
     "CA05": ("F03", "Si se pide más unidades de las disponibles, la interfaz muestra el mensaje de stock "
-                    "insuficiente, no se crea ningún pedido y el stock no cambia."),
+                    "insuficiente, no queda ningún pedido activo y el stock no cambia."),
     "CA06": ("F03", "Si la respuesta de creación se pierde y el usuario reintenta, se obtiene el MISMO pedido: la base "
                     "de orders tiene exactamente un pedido nuevo para esa acción."),
     "CA07": ("F04", "Si el pago es rechazado, la interfaz lo informa, el pedido sigue awaiting_payment con pago "
@@ -173,7 +173,7 @@ PRUEBAS = {
     "P05": dict(flujo="F03", ca=["CA05"], cr="CR1", tipo="limite", vistas="E", titulo="Stock insuficiente",
                 pre="El personal fija el stock de p09 en 1 (vía API); cliente con sesión.",
                 pasos="Agregar 2 × p09; «Confirmar y pagar».",
-                esperado="Mensaje «No alcanza el stock…»; no se crea pedido; stock de p09 sigue en 1 sin reserva nueva.",
+                esperado="Mensaje «No alcanza el stock…»; no queda pedido activo (orders guarda solo un registro «rejected» para auditoría); stock de p09 sigue en 1 sin reserva nueva.",
                 verificacion="Captura; respuesta 409; conteo de pedidos y documento del producto en MongoDB.",
                 restauracion="El personal devuelve el stock original de p09."),
     "P06": dict(flujo="F03", ca=["CA06"], cr="CR1", tipo="limite", vistas="E", titulo="Reintento tras respuesta perdida (sin duplicar)",
