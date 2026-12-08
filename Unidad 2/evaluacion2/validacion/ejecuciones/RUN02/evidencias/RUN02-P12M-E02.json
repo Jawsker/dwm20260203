@@ -1,0 +1,10 @@
+{
+  "estado": 404,
+  "respuesta": {
+    "error": {
+      "code": "not_found",
+      "message": "Pedido no encontrado.",
+      "correlation_id": "efe34d2e532c4dbc"
+    }
+  }
+}

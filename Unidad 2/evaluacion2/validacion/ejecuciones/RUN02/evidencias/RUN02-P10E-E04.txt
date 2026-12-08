@@ -1,0 +1,8 @@
+2026-12-08T21:17:09.073Z  gateway   cid=d9766a13110a44c6  I  gateway → auth-service: validando la sesión (cookie HttpOnly)
+2026-12-08T21:17:09.081Z  auth      cid=d9766a13110a44c6  I  auth: clave de servicio de 'gateway' verificada con el secreto edge/gateway__auth → llamada PERMITIDA
+2026-12-08T21:17:09.082Z  auth      cid=d9766a13110a44c6  I  MongoDB auth.sessions: consulta (find)
+2026-12-08T21:17:09.084Z  auth      cid=d9766a13110a44c6  I  MongoDB auth.sessions: eliminación (delete)
+2026-12-08T21:17:09.087Z  auth      cid=d9766a13110a44c6  W  auth-service: autenticación FALLIDA, sesión vencida (se elimina)
+2026-12-08T21:17:09.087Z  auth      cid=d9766a13110a44c6  I  request
+2026-12-08T21:17:09.089Z  gateway   cid=d9766a13110a44c6  W  gateway: auth-service respondió sesión INVÁLIDA o vencida → 401
+2026-12-08T21:17:09.090Z  gateway   cid=d9766a13110a44c6  I  request

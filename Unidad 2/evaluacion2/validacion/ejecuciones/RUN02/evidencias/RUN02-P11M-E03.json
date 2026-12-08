@@ -1,0 +1,47 @@
+[
+  {
+    "metodo": "PUT",
+    "ruta": "/api/v1/clients/me",
+    "estado": 400,
+    "correlacion": "916d908114494ce8",
+    "idempotency_key": null,
+    "solicitud": {
+      "nombre": "Beto Soto (ficticio)",
+      "telefono": "abc",
+      "direccion": "Calle Falsa 456, Viña del Mar"
+    },
+    "respuesta": {
+      "error": {
+        "code": "validation_error",
+        "message": "La solicitud no cumple el contrato.",
+        "correlation_id": "916d908114494ce8",
+        "details": [
+          {
+            "field": "telefono",
+            "reason": "string_pattern_mismatch"
+          }
+        ]
+      }
+    },
+    "set_cookie": null
+  },
+  {
+    "metodo": "PUT",
+    "ruta": "/api/v1/clients/me",
+    "estado": 200,
+    "correlacion": "65e6dd08f6154a1a",
+    "idempotency_key": null,
+    "solicitud": {
+      "nombre": "Beto Soto (ficticio)",
+      "telefono": "+56 9 5555 0002",
+      "direccion": "Calle Falsa 456, Viña del Mar"
+    },
+    "respuesta": {
+      "id": "u_beto",
+      "nombre": "Beto Soto (ficticio)",
+      "telefono": "+56 9 5555 0002",
+      "direccion": "Calle Falsa 456, Viña del Mar"
+    },
+    "set_cookie": null
+  }
+]

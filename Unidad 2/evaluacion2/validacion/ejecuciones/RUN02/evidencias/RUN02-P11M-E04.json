@@ -1,0 +1,14 @@
+{
+  "antes": {
+    "_id": "u_beto",
+    "telefono": "+56 9 3333 4444"
+  },
+  "tras_invalido": {
+    "_id": "u_beto",
+    "telefono": "+56 9 3333 4444"
+  },
+  "tras_valido": {
+    "_id": "u_beto",
+    "telefono": "+56 9 5555 0002"
+  }
+}

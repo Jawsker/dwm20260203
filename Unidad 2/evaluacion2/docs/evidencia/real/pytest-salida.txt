@@ -13,7 +13,7 @@ tests/test_01_validacion_modulo7.py::test_V5_acceso_directo_al_backend_sin_ident
 tests/test_01_validacion_modulo7.py::test_V6_confirmar_pago_con_datos_alterados PASSED [ 13%]
 tests/test_01_validacion_modulo7.py::test_token_bearer_para_clientes_que_no_son_navegador PASSED [ 15%]
 tests/test_02_flujos_y_reglas.py::test_registro_login_logout_y_cookie_segura PASSED [ 17%]
-tests/test_02_flujos_y_reglas.py::test_login_generico_y_bloqueo_por_intentos FAILED [ 19%]
+tests/test_02_flujos_y_reglas.py::test_login_generico_y_bloqueo_por_intentos PASSED [ 19%]
 tests/test_02_flujos_y_reglas.py::test_csrf_origen_y_tipo_de_contenido PASSED [ 21%]
 tests/test_02_flujos_y_reglas.py::test_rutas_inexistentes_y_verbos_no_permitidos PASSED [ 23%]
 tests/test_02_flujos_y_reglas.py::test_formulario_de_contacto_y_limite_de_solicitudes PASSED [ 25%]
@@ -44,7 +44,7 @@ tests/test_05_mensajeria_stomp.py::test_broker_caido_no_afecta_el_pago SKIPPED [
 tests/test_05b_mensajeria_real.py::test_pedido_pagado_publica_evento_en_rabbitmq_sin_datos_personales PASSED [ 74%]
 tests/test_05b_mensajeria_real.py::test_rabbitmq_rechaza_credencial_incorrecta PASSED [ 76%]
 tests/test_05b_mensajeria_real.py::test_rabbitmq_detenido_no_afecta_el_pago PASSED [ 78%]
-tests/test_96_tls_real.py::test_tls_certificado_valido_y_cabeceras FAILED [ 80%]
+tests/test_96_tls_real.py::test_tls_certificado_valido_y_cabeceras PASSED [ 80%]
 tests/test_96_tls_real.py::test_tls_rechaza_certificado_no_confiable_y_texto_plano PASSED [ 82%]
 tests/test_96_tls_real.py::test_cookie_de_sesion_secure_por_tls PASSED   [ 84%]
 tests/test_97_persistencia_real.py::test_datos_sobreviven_al_reinicio_de_mongodb PASSED [ 86%]
@@ -56,51 +56,5 @@ tests/test_99_resiliencia.py::test_orders_caido_da_503_y_se_recupera PASSED [ 96
 tests/test_99_resiliencia.py::test_auth_caido_falla_cerrado PASSED       [ 98%]
 tests/test_99_resiliencia.py::test_limite_de_profundidad_graphql PASSED  [100%]
 
-=================================== FAILURES ===================================
-__________________ test_login_generico_y_bloqueo_por_intentos __________________
-
-stack = <entorno_docker.DockerStack object at 0x7e7a1ae35010>
-
-    def test_login_generico_y_bloqueo_por_intentos(stack):
-        email = f"bloqueo-{uuid.uuid4().hex[:6]}@ejemplo.cl"
-        Api(stack.base).post("/auth/register", json={"email": email, "password": "Una-clave-larga-1", "nombre": "Bloqueo"})
-        a = Api(stack.base)
-        r = a.post("/auth/login", json={"email": email, "password": "equivocada-123"})
-        ghost = a.post("/auth/login", json={"email": "no-existe@ejemplo.cl", "password": "equivocada-123"})
-        assert r.status_code == ghost.status_code == 401
-        assert r.json()["error"]["message"] == ghost.json()["error"]["message"]   # no revela si el correo existe
-        for _ in range(4):
-            a.post("/auth/login", json={"email": email, "password": "equivocada-123"})
-        assert a.post("/auth/login", json={"email": email, "password": "Una-clave-larga-1"}).status_code == 429  # bloqueada
-        time.sleep(5.5)  # LR_LOGIN_LOCK_SECONDS=5 en el entorno de pruebas
->       assert a.post("/auth/login", json={"email": email, "password": "Una-clave-larga-1"}).status_code == 200
-E       AssertionError: assert 429 == 200
-E        +  where 429 = <Response [429 Too Many Requests]>.status_code
-E        +    where <Response [429 Too Many Requests]> = post('/auth/login', json={'email': 'bloqueo-858b0a@ejemplo.cl', 'password': 'Una-clave-larga-1'})
-E        +      where post = <conftest.Api object at 0x7e7a1a9dcb90>.post
-
-tests/test_02_flujos_y_reglas.py:43: AssertionError
-___________________ test_tls_certificado_valido_y_cabeceras ____________________
-
-stack = <entorno_docker.DockerStack object at 0x7e7a1ae35010>
-
-    def test_tls_certificado_valido_y_cabeceras(stack):
-        """TLS · entrada: HTTPS a localhost:8443 · esperado: certificado válido para localhost firmado por la autoridad local,
-        TLS 1.2 o superior, HSTS · componente: proxy de borde (Caddy)."""
-        assert stack.ca, "no se encontró el certificado raíz de Caddy (scripts/validar_real.sh lo extrae)"
-        r = httpx.get(f"{stack.base}{API}/products?limit=1", verify=stack.verify, timeout=10)
-        assert r.status_code == 200
-        assert "max-age" in r.headers.get("strict-transport-security", "")
-        r = httpx.get(f"{stack.base}/productos.php", verify=stack.verify, timeout=10)
->       assert r.status_code == 200 and "same-origin" in r.text        # el sitio llama a la API por la misma dirección HTTPS
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       assert (200 == 200 and 'same-origin' in '<!DOCTYPE html>\n<html lang="es">\n<head>\n    <meta charset="utf-8">\n    <meta name="lr-api-base" content="https://glorious-guide-wvv559ppv4pc9v7x-8080.app.github.dev">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>Productos · Libre & Rico</title>\n\n    <link rel="preconnect" href="https://fonts.googleapis.com">\n    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">\n\n    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">\n    <link href="assets/css/custom.css" rel="stylesheet">\n</head>\n<body>\n\n<nav class="navbar navbar-expand-lg navbar-dark lr-navbar sticky-top" id="lrNavbar">\n    <div class="container">\n        <a class="navbar-brand lr-brand" href="index.php">\n            Libre <span class="lr-brand-amp">&amp;</span> Rico\n        </a>\n        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#lrNav">\n            <span class="navbar-toggler-...\n                </ul>\n            </div>\n            <div class="col-md-4">\n                <h6 class="lr-footer-heading">Visítanos</h6>\n                <ul class="list-unstyled lr-footer-links">\n                    <li>Av. Providencia 1234, Santiago</li>\n                    <li>Mar &ndash; Sáb, 9:00 &ndash; 19:00</li>\n                    <li>+56 9 1234 5678</li>\n                    <li>hola@libreyrico.cl</li>\n                </ul>\n            </div>\n        </div>\n        <hr class="lr-footer-rule">\n        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">\n            <span class="lr-footer-small">&copy; 2026 Libre &amp; Rico. Todos los derechos reservados.</span>\n            <span class="lr-footer-small"> Desarrollo Web y Móvil &mdash; Temas Bootstrap, JS y CSS personalizado</span>\n        </div>\n    </div>\n</footer>\n\n<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>\n<script src="assets/js/api.js"></script>\n<script src="assets/js/cuenta.js"></script>\n<script src="assets/js/custom.js"></script>\n<script src="assets/js/productos.js"></script>\n</body>\n</html>\n')
-E        +  where 200 = <Response [200 OK]>.status_code
-E        +  and   '<!DOCTYPE html>\n<html lang="es">\n<head>\n    <meta charset="utf-8">\n    <meta name="lr-api-base" content="https://glorious-guide-wvv559ppv4pc9v7x-8080.app.github.dev">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>Productos · Libre & Rico</title>\n\n    <link rel="preconnect" href="https://fonts.googleapis.com">\n    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">\n\n    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">\n    <link href="assets/css/custom.css" rel="stylesheet">\n</head>\n<body>\n\n<nav class="navbar navbar-expand-lg navbar-dark lr-navbar sticky-top" id="lrNavbar">\n    <div class="container">\n        <a class="navbar-brand lr-brand" href="index.php">\n            Libre <span class="lr-brand-amp">&amp;</span> Rico\n        </a>\n        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#lrNav">\n            <span class="navbar-toggler-...\n                </ul>\n            </div>\n            <div class="col-md-4">\n                <h6 class="lr-footer-heading">Visítanos</h6>\n                <ul class="list-unstyled lr-footer-links">\n                    <li>Av. Providencia 1234, Santiago</li>\n                    <li>Mar &ndash; Sáb, 9:00 &ndash; 19:00</li>\n                    <li>+56 9 1234 5678</li>\n                    <li>hola@libreyrico.cl</li>\n                </ul>\n            </div>\n        </div>\n        <hr class="lr-footer-rule">\n        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">\n            <span class="lr-footer-small">&copy; 2026 Libre &amp; Rico. Todos los derechos reservados.</span>\n            <span class="lr-footer-small"> Desarrollo Web y Móvil &mdash; Temas Bootstrap, JS y CSS personalizado</span>\n        </div>\n    </div>\n</footer>\n\n<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>\n<script src="assets/js/api.js"></script>\n<script src="assets/js/cuenta.js"></script>\n<script src="assets/js/custom.js"></script>\n<script src="assets/js/productos.js"></script>\n</body>\n</html>\n' = <Response [200 OK]>.text
-
-tests/test_96_tls_real.py:22: AssertionError
 - generated xml file: /workspaces/dwm20260203/Unidad 2/evaluacion2/docs/evidencia/real/junit.xml -
-=========================== short test summary info ============================
-FAILED tests/test_02_flujos_y_reglas.py::test_login_generico_y_bloqueo_por_intentos
-FAILED tests/test_96_tls_real.py::test_tls_certificado_valido_y_cabeceras - a...
-============= 2 failed, 46 passed, 3 skipped in 192.75s (0:03:12) ==============
+================== 48 passed, 3 skipped in 183.01s (0:03:03) ===================

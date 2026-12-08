@@ -1,0 +1,9 @@
+2026-12-08T21:15:31.258Z  graphql   cid=62a919d8cd55475e  I  graphql: clave de servicio de 'gateway' verificada con el secreto edge/gateway__graphql → llamada PERMITIDA
+2026-12-08T21:15:31.281Z  orders    cid=62a919d8cd55475e  I  orders: clave de servicio de 'graphql' verificada con el secreto edge/graphql__orders → llamada PERMITIDA
+2026-12-08T21:15:31.282Z  orders    cid=62a919d8cd55475e  I  MongoDB orders.orders: agregación (aggregate)
+2026-12-08T21:15:31.283Z  orders    cid=62a919d8cd55475e  I  MongoDB orders.orders: consulta (find)
+2026-12-08T21:15:31.285Z  orders    cid=62a919d8cd55475e  I  request
+2026-12-08T21:15:31.292Z  inventory cid=62a919d8cd55475e  I  inventory: clave de servicio de 'graphql' verificada con el secreto edge/graphql__inventory → llamada PERMITIDA
+2026-12-08T21:15:31.293Z  inventory cid=62a919d8cd55475e  I  MongoDB inventory.products: consulta (find)
+2026-12-08T21:15:31.294Z  inventory cid=62a919d8cd55475e  I  request
+2026-12-08T21:15:31.296Z  graphql   cid=62a919d8cd55475e  I  request

@@ -1,0 +1,16 @@
+2026-12-08T21:16:28.813Z  gateway   cid=9d5752e2740b4d73  I  gateway → auth-service: validando la sesión (cookie HttpOnly)
+2026-12-08T21:16:28.823Z  auth      cid=9d5752e2740b4d73  I  auth: clave de servicio de 'gateway' verificada con el secreto edge/gateway__auth → llamada PERMITIDA
+2026-12-08T21:16:28.825Z  auth      cid=9d5752e2740b4d73  I  MongoDB auth.sessions: consulta (find)
+2026-12-08T21:16:28.827Z  auth      cid=9d5752e2740b4d73  I  MongoDB auth.users: consulta (find)
+2026-12-08T21:16:28.833Z  auth      cid=9d5752e2740b4d73  I  MongoDB auth.sessions: modificación (update)
+2026-12-08T21:16:28.839Z  auth      cid=9d5752e2740b4d73  I  auth-service: autenticación OK → sesión válida de u_staff; autorización: rol actual staff
+2026-12-08T21:16:28.840Z  auth      cid=9d5752e2740b4d73  I  request
+2026-12-08T21:16:28.842Z  gateway   cid=9d5752e2740b4d73  I  gateway: auth-service validó la sesión → usuario u_staff, rol staff
+2026-12-08T21:16:28.845Z  gateway   cid=9d5752e2740b4d73  I  gateway: autorización OK en S16: rol staff permitido
+2026-12-08T21:16:28.845Z  gateway   cid=9d5752e2740b4d73  I  gateway: enrutando S16 → orders POST /internal/orders/LR-E61B5403/status (clave de servicio edge/gateway__orders desde el gestor de secretos)
+2026-12-08T21:16:28.858Z  orders    cid=9d5752e2740b4d73  I  orders: clave de servicio de 'gateway' verificada con el secreto edge/gateway__orders → llamada PERMITIDA
+2026-12-08T21:16:28.859Z  orders    cid=9d5752e2740b4d73  I  MongoDB orders.orders: consulta (find)
+2026-12-08T21:16:28.860Z  orders    cid=9d5752e2740b4d73  I  MongoDB orders.orders: modificación (findAndModify)
+2026-12-08T21:16:28.863Z  orders    cid=9d5752e2740b4d73  I  request
+2026-12-08T21:16:28.865Z  gateway   cid=9d5752e2740b4d73  I  gateway: orders respondió 200 a S16
+2026-12-08T21:16:28.865Z  gateway   cid=9d5752e2740b4d73  I  request

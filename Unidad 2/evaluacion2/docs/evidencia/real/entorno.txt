@@ -1,6 +1,6 @@
-Fecha: 2026-12-08T17:36:09-03:00
+Fecha: 2026-12-08T18:06:12-03:00
 Ejecutor: Matías Palma
-Commit: a3eadf7
+Commit: b446ebb
 Codespace: glorious-guide-wvv559ppv4pc9v7x
 Docker: 29.9.2-2 · Compose: 5.6.1
 
@@ -9,12 +9,12 @@ auth        libre-y-rico-auth        running   starting
 bootstrap   libre-y-rico-bootstrap   exited    
 clients     libre-y-rico-clients     running   starting
 frontend    php:8.3-apache           running   
-gateway     libre-y-rico-gateway     running   starting
+gateway     libre-y-rico-gateway     running   healthy
 graphql     libre-y-rico-graphql     running   starting
-inventory   libre-y-rico-inventory   running   healthy
+inventory   libre-y-rico-inventory   running   starting
 mongo       mongo:7                  running   healthy
 orders      libre-y-rico-orders      running   starting
-payments    libre-y-rico-payments    running   starting
-rabbitmq    rabbitmq:3.13-alpine     running   starting
+payments    libre-y-rico-payments    running   healthy
+rabbitmq    rabbitmq:3.13-alpine     running   healthy
 tls         caddy:2.8-alpine         running   
 vault       hashicorp/vault:1.17     running   healthy

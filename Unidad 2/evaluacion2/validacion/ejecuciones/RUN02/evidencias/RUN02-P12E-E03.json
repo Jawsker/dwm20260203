@@ -1,0 +1,18 @@
+{
+  "antes": {
+    "_id": "LR-1577192C",
+    "total": 22870,
+    "status": "paid",
+    "updated_at": {
+      "$date": "2026-12-08T21:15:20.456Z"
+    }
+  },
+  "despues": {
+    "_id": "LR-1577192C",
+    "total": 22870,
+    "status": "paid",
+    "updated_at": {
+      "$date": "2026-12-08T21:15:20.456Z"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "estado": 401,
+  "respuesta": {
+    "error": {
+      "code": "unauthenticated",
+      "message": "Inicia sesión para continuar.",
+      "correlation_id": "45a8f37ded804299"
+    }
+  }
+}

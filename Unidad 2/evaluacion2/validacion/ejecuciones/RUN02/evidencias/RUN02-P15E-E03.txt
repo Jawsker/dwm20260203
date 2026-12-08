@@ -1,0 +1,64 @@
+2026-12-08T21:16:37.898Z  gateway   cid=dfab90110b00493c  I  gateway → auth-service: validando la sesión (cookie HttpOnly)
+2026-12-08T21:16:37.928Z  gateway   cid=dfab90110b00493c  I  gateway: auth-service validó la sesión → usuario u_ana, rol customer
+2026-12-08T21:16:37.929Z  gateway   cid=dfab90110b00493c  I  gateway: autorización OK en S20: rol customer permitido
+2026-12-08T21:16:37.929Z  gateway   cid=dfab90110b00493c  I  gateway: enrutando S20 → graphql POST /graphql (clave de servicio edge/gateway__graphql desde el gestor de secretos)
+2026-12-08T21:16:37.937Z  graphql   cid=dfab90110b00493c  I  graphql: clave de servicio de 'gateway' verificada con el secreto edge/gateway__graphql → llamada PERMITIDA
+2026-12-08T21:16:38.003Z  graphql   cid=dfab90110b00493c  E  El servicio inventory no está disponible.
+
+GraphQL request:1:218
+1 | query($n:Int,$o:Int){ yo{ id rol perfil{ nombre telefono direccion } } pedidos(p
+  | rimeros:$n, desplazamiento:$o){ total items{ id estado total creado expira estad
+  | oPago requiereReembolso lineas{ nombre cantidad subtotal producto{ emoji disponi
+  |                                                          ^
+  | ble } } } } }
+2026-12-08T21:16:38.003Z  graphql   cid=dfab90110b00493c  E  El servicio inventory no está disponible.
+
+GraphQL request:1:218
+1 | query($n:Int,$o:Int){ yo{ id rol perfil{ nombre telefono direccion } } pedidos(p
+  | rimeros:$n, desplazamiento:$o){ total items{ id estado total creado expira estad
+  | oPago requiereReembolso lineas{ nombre cantidad subtotal producto{ emoji disponi
+  |                                                          ^
+  | ble } } } } }
+2026-12-08T21:16:38.003Z  graphql   cid=dfab90110b00493c  E  El servicio inventory no está disponible.
+
+GraphQL request:1:218
+1 | query($n:Int,$o:Int){ yo{ id rol perfil{ nombre telefono direccion } } pedidos(p
+  | rimeros:$n, desplazamiento:$o){ total items{ id estado total creado expira estad
+  | oPago requiereReembolso lineas{ nombre cantidad subtotal producto{ emoji disponi
+  |                                                          ^
+  | ble } } } } }
+2026-12-08T21:16:38.004Z  graphql   cid=dfab90110b00493c  E  El servicio inventory no está disponible.
+
+GraphQL request:1:218
+1 | query($n:Int,$o:Int){ yo{ id rol perfil{ nombre telefono direccion } } pedidos(p
+  | rimeros:$n, desplazamiento:$o){ total items{ id estado total creado expira estad
+  | oPago requiereReembolso lineas{ nombre cantidad subtotal producto{ emoji disponi
+  |                                                          ^
+  | ble } } } } }
+2026-12-08T21:16:38.004Z  graphql   cid=dfab90110b00493c  E  El servicio inventory no está disponible.
+
+GraphQL request:1:218
+1 | query($n:Int,$o:Int){ yo{ id rol perfil{ nombre telefono direccion } } pedidos(p
+  | rimeros:$n, desplazamiento:$o){ total items{ id estado total creado expira estad
+  | oPago requiereReembolso lineas{ nombre cantidad subtotal producto{ emoji disponi
+  |                                                          ^
+  | ble } } } } }
+2026-12-08T21:16:38.004Z  graphql   cid=dfab90110b00493c  E  El servicio inventory no está disponible.
+
+GraphQL request:1:218
+1 | query($n:Int,$o:Int){ yo{ id rol perfil{ nombre telefono direccion } } pedidos(p
+  | rimeros:$n, desplazamiento:$o){ total items{ id estado total creado expira estad
+  | oPago requiereReembolso lineas{ nombre cantidad subtotal producto{ emoji disponi
+  |                                                          ^
+  | ble } } } } }
+2026-12-08T21:16:38.004Z  graphql   cid=dfab90110b00493c  E  El servicio inventory no está disponible.
+
+GraphQL request:1:218
+1 | query($n:Int,$o:Int){ yo{ id rol perfil{ nombre telefono direccion } } pedidos(p
+  | rimeros:$n, desplazamiento:$o){ total items{ id estado total creado expira estad
+  | oPago requiereReembolso lineas{ nombre cantidad subtotal producto{ emoji disponi
+  |                                                          ^
+  | ble } } } } }
+2026-12-08T21:16:38.005Z  graphql   cid=dfab90110b00493c  I  request
+2026-12-08T21:16:38.007Z  gateway   cid=dfab90110b00493c  I  gateway: graphql respondió 200 a S20
+2026-12-08T21:16:38.008Z  gateway   cid=dfab90110b00493c  I  request
