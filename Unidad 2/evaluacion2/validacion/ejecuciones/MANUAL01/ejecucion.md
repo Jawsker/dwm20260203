@@ -2,7 +2,7 @@
 
 - Fecha y hora: 2026-12-08, 19:28–19:37 (America/Santiago)
 - Dispositivo: teléfono Android, Chrome (modelo por completar) · vertical 1080×2340 px
-- Sistema: Docker Compose en Codespace glorious-guide-wvv559ppv4pc9v7x, puerto 8080 · commit 1d9c3d4 (código = 60193fc)
+- Sistema: Docker Compose en Codespace glorious-guide-wvv559ppv4pc9v7x, puerto 8080 · frontend y backend del commit 60193fc (sin cambios de código hasta esta ejecución)
 - Ejecutor: Matías Palma
 
 | ID | Resultado | Observado | Evidencias |
