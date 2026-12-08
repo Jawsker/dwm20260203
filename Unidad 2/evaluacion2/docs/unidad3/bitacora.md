@@ -16,6 +16,7 @@
 
 | Commit | Fecha | Mensaje |
 |---|---|---|
+| b1f5fff | 2026-12-08 | Unidad 3: expediente (informe, matriz de trazabilidad, indicadores, incidencias, índice de evidencias, bitácora); protocolo 1.1 |
 | dacddcf | 2026-12-08 | Documentación: resultados de la validación sobre el sistema real (48/48, RUN02 26/26, carga real) |
 | f75bf73 | 2026-12-08 | Resultados de la validación sobre el sistema real (2026-12-08) |
 | b446ebb | 2026-12-08 | Resultados de la validación sobre el sistema real (2026-12-08) |

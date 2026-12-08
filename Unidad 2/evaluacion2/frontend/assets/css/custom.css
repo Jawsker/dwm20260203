@@ -615,3 +615,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .card{ --bs-card-bg: var(--lr-cream); --bs-card-border-color: var(--lr-kraft); --bs-card-cap-bg: var(--lr-kraft); --bs-card-color: var(--lr-ink); }
 .list-group{ --bs-list-group-bg: var(--lr-cream); --bs-list-group-color: var(--lr-ink); --bs-list-group-border-color: var(--lr-kraft); }
 .spinner-border{ color: var(--lr-brick); }
+
+/* Panel: en móvil vertical cada pedido es una tarjeta (sin desplazamiento horizontal; acción siempre visible). */
+@media (max-width: 767.98px){
+  #tablaPedidos thead{ display: none; }
+  #tablaPedidos, #tablaPedidos tbody, #tablaPedidos tr, #tablaPedidos td{ display: block; width: 100%; }
+  #tablaPedidos tr{ border: 1px solid var(--lr-accent-light, #CC9888); border-radius: .75rem; padding: .5rem .75rem; margin-bottom: .75rem; }
+  #tablaPedidos td{ border: 0; padding: .25rem 0; text-align: left !important; }
+  #tablaPedidos td[data-label]::before{ content: attr(data-label); display: block; font-size: .75rem; font-weight: 600; text-transform: uppercase; opacity: .7; }
+  #tablaPedidos td:last-child .btn{ width: 100%; margin-top: .25rem; }
+}

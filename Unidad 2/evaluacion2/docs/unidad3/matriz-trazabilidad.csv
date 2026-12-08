@@ -129,4 +129,4 @@ validacion/ejecuciones/RUN02/evidencias/RUN02-P11M-E*
 validacion/ejecuciones/RUN02/evidencias/RUN02-P12E-E*
 validacion/ejecuciones/RUN02/evidencias/RUN02-P12M-E*
 validacion/ejecuciones/RUN02/evidencias/RUN02-P14E-E*
-validacion/ejecuciones/RUN02/evidencias/RUN02-P14M-E*",Parcialmente demostrado — Los 9 recorridos con vista móvil se aprobaron con emulación Pixel 7 (412×915) contra el mismo backend.,"Emulación de Chromium, no un teléfono real; el protocolo manual en dispositivo real queda en protocolo-responsivo-manual.md."
+validacion/ejecuciones/RUN02/evidencias/RUN02-P14M-E*","Parcialmente demostrado — Los 9 recorridos con vista móvil se aprobaron con emulación Pixel 7 (412×915). En un teléfono real (MANUAL01) 5 de 8 pasos se aprobaron; se encontraron 2 defectos que la emulación no detectó (INC-05 panel, INC-06 mensaje).",Un solo teléfono Android con Chrome; correcciones aún sin revalidar en dispositivo.

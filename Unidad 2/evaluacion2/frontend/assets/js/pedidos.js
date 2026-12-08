@@ -91,8 +91,21 @@ document.addEventListener('DOMContentLoaded', function () {
         var n = document.getElementById('perfNombre').value.trim(), t = document.getElementById('perfTelefono').value.trim(), d = document.getElementById('perfDireccion').value.trim();
         if (n) cuerpo.nombre = n; if (t) cuerpo.telefono = t; if (d) cuerpo.direccion = d;
         LR.api.put('/clients/me', cuerpo).then(function () { msg.appendChild(el('span', 'text-success', 'Perfil actualizado.')); })
-            .catch(function (e) { msg.appendChild(el('span', 'text-danger', e.message)); });
+            .catch(function (e) { msg.appendChild(el('span', 'text-danger', mensajePerfil(e))); });
     });
+
+    /* Traduce el error de validación del contrato a un mensaje por campo, comprensible para el cliente. */
+    function mensajePerfil(e) {
+        if (e.code !== 'validation_error' || !e.details || !e.details.length) return e.message;
+        var TEXTO = { telefono: 'El teléfono debe tener entre 8 y 15 dígitos (puede empezar con + y llevar espacios), por ejemplo +56 9 1234 5678.',
+                      nombre: 'Revisa el nombre: no puede quedar vacío ni ser demasiado largo.',
+                      direccion: 'Revisa la dirección: es demasiado larga o tiene caracteres no permitidos.' };
+        var msgs = e.details.map(function (d) {
+            var campo = String(d.field || '').split('.').pop();
+            return TEXTO[campo] || ('Revisa el campo «' + campo + '».');
+        });
+        return msgs.filter(function (m, i) { return msgs.indexOf(m) === i; }).join(' ');
+    }
 
     var confirma = document.getElementById('eliminarConfirma');
     document.getElementById('btnEliminar').addEventListener('click', function () { confirma.classList.remove('d-none'); });

@@ -37,7 +37,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (r.errors.length && rol !== 'auditor') aviso.appendChild(LR.dom.alerta('alert-warning', 'Algunos datos no pudieron cargarse', r.errors[0].message));
 
             var thead = document.querySelector('#tablaPedidos thead'); vaciar(thead);
-            var hr = el('tr'); ['Pedido', 'Estado', rol === 'auditor' ? 'Cliente (ref.)' : 'Cliente', 'Detalle', 'Total', ''].forEach(function (h) { hr.appendChild(el('th', null, h)); });
+            var cols = ['Pedido', 'Estado', rol === 'auditor' ? 'Cliente (ref.)' : 'Cliente', 'Detalle', 'Total', ''];
+            var hr = el('tr'); cols.forEach(function (h) { hr.appendChild(el('th', null, h)); });
             thead.appendChild(hr);
             var tb = document.querySelector('#tablaPedidos tbody'); vaciar(tb);
             d.pedidos.items.forEach(function (p) {
@@ -52,7 +53,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (sig && (rol === 'staff' || rol === 'admin')) {
                     var b = el('button', 'btn lr-btn-primary btn-sm', sig[1]); b.type = 'button'; b.dataset.id = p.id; b.dataset.estado = sig[0]; tdA.appendChild(b);
                 }
-                tr.appendChild(tdA); tb.appendChild(tr);
+                tr.appendChild(tdA);
+                /* En pantallas angostas cada fila se muestra como tarjeta; la etiqueta reemplaza al encabezado. */
+                Array.prototype.forEach.call(tr.children, function (td, i) { if (cols[i]) td.dataset.label = cols[i]; });
+                tb.appendChild(tr);
             });
             if (!d.pedidos.items.length) { var t = el('tr'); var c = el('td', 'text-muted', 'Sin pedidos para este filtro.'); c.colSpan = 6; t.appendChild(c); tb.appendChild(t); }
         }).catch(function (e) { error('No pudimos cargar los pedidos', e); });
