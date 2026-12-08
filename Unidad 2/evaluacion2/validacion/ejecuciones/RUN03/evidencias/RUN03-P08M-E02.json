@@ -1,0 +1,93 @@
+[
+  {
+    "metodo": "POST",
+    "ruta": "/api/v1/graphql",
+    "estado": 200,
+    "correlacion": "5a5c8f271d7b4fb3",
+    "idempotency_key": null,
+    "solicitud": {
+      "query": "query($n:Int,$o:Int){ yo{ id rol perfil{ nombre telefono direccion } } pedidos(primeros:$n, desplazamiento:$o){ total items{ id estado total creado expira estadoPago requiereReembolso lineas{ nombre cantidad subtotal producto{ emoji disponible } } } } }",
+      "variables": {
+        "n": 5,
+        "o": 0
+      }
+    },
+    "respuesta": {
+      "data": {
+        "yo": {
+          "id": "u_ana",
+          "rol": "customer",
+          "perfil": {
+            "nombre": "Ana Pérez (ficticia)",
+            "telefono": "+56 9 1111 2222",
+            "direccion": "Av. Ejemplo 123, Santiago"
+          }
+        },
+        "pedidos": {
+          "total": 2,
+          "items": [
+            {
+              "id": "LR-42BD5B84",
+              "estado": "paid",
+              "total": 22870,
+              "creado": "2026-12-08T23:02:11Z",
+              "expira": "2026-12-08T23:17:11Z",
+              "estadoPago": "succeeded",
+              "requiereReembolso": false,
+              "lineas": [
+                {
+                  "nombre": "Pan de molde",
+                  "cantidad": 2,
+                  "subtotal": 6380,
+                  "producto": {
+                    "emoji": "🍞",
+                    "disponible": true
+                  }
+                },
+                {
+                  "nombre": "Cheesecake de frutos rojos",
+                  "cantidad": 1,
+                  "subtotal": 16490,
+                  "producto": {
+                    "emoji": "🍰",
+                    "disponible": true
+                  }
+                }
+              ]
+            },
+            {
+              "id": "LR-B3949959",
+              "estado": "paid",
+              "total": 22870,
+              "creado": "2026-12-08T23:01:59Z",
+              "expira": "2026-12-08T23:16:59Z",
+              "estadoPago": "succeeded",
+              "requiereReembolso": false,
+              "lineas": [
+                {
+                  "nombre": "Pan de molde",
+                  "cantidad": 2,
+                  "subtotal": 6380,
+                  "producto": {
+                    "emoji": "🍞",
+                    "disponible": true
+                  }
+                },
+                {
+                  "nombre": "Cheesecake de frutos rojos",
+                  "cantidad": 1,
+                  "subtotal": 16490,
+                  "producto": {
+                    "emoji": "🍰",
+                    "disponible": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "set_cookie": null
+  }
+]

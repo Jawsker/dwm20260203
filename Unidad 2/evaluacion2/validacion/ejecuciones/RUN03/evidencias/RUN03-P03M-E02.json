@@ -1,0 +1,50 @@
+{
+  "metodo": "POST",
+  "ruta": "/api/v1/orders",
+  "estado": 201,
+  "correlacion": "24954f34ba304105",
+  "idempotency_key": "b0837e3d-9005-4e05-9377-0cdf4af8eb07",
+  "solicitud": {
+    "items": [
+      {
+        "product_id": "p01",
+        "qty": 2
+      },
+      {
+        "product_id": "p05",
+        "qty": 1
+      }
+    ]
+  },
+  "respuesta": {
+    "id": "LR-42BD5B84",
+    "status": "awaiting_payment",
+    "total": 22870,
+    "currency": "CLP",
+    "created_at": "2026-12-08T23:02:11Z",
+    "expires_at": "2026-12-08T23:17:11Z",
+    "items": [
+      {
+        "product_id": "p01",
+        "nombre": "Pan de molde",
+        "qty": 2,
+        "unit_price": 3190,
+        "subtotal": 6380
+      },
+      {
+        "product_id": "p05",
+        "nombre": "Cheesecake de frutos rojos",
+        "qty": 1,
+        "unit_price": 16490,
+        "subtotal": 16490
+      }
+    ],
+    "payment": {
+      "status": "none"
+    },
+    "refund_required": false,
+    "customer_id": "u_ana",
+    "notes": null
+  },
+  "set_cookie": null
+}

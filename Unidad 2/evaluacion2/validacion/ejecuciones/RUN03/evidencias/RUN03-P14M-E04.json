@@ -1,0 +1,34 @@
+{
+  "_id": "LR-42BD5B84",
+  "status": "preparing",
+  "history": [
+    {
+      "status": "pending_reservation",
+      "at": {
+        "$date": "2026-12-08T23:02:11.483Z"
+      },
+      "by": "customer"
+    },
+    {
+      "status": "awaiting_payment",
+      "at": {
+        "$date": "2026-12-08T23:02:11.510Z"
+      },
+      "by": "system"
+    },
+    {
+      "status": "paid",
+      "at": {
+        "$date": "2026-12-08T23:02:21.377Z"
+      },
+      "by": "payments"
+    },
+    {
+      "status": "preparing",
+      "at": {
+        "$date": "2026-12-08T23:03:32.360Z"
+      },
+      "by": "staff"
+    }
+  ]
+}

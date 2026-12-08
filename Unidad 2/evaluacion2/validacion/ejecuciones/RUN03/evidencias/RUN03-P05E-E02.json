@@ -1,0 +1,30 @@
+{
+  "metodo": "POST",
+  "ruta": "/api/v1/orders",
+  "estado": 409,
+  "correlacion": "0ed667ccebef4088",
+  "idempotency_key": "06422520-79fc-4835-9b41-80c34bd0e454",
+  "solicitud": {
+    "items": [
+      {
+        "product_id": "p09",
+        "qty": 2
+      }
+    ]
+  },
+  "respuesta": {
+    "error": {
+      "code": "insufficient_stock",
+      "message": "No hay stock suficiente.",
+      "correlation_id": "0ed667ccebef4088",
+      "details": [
+        {
+          "product_id": "p09",
+          "solicitado": 2,
+          "disponible": 1
+        }
+      ]
+    }
+  },
+  "set_cookie": null
+}

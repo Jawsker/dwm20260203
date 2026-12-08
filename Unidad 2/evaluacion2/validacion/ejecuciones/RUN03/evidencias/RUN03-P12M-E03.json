@@ -1,0 +1,18 @@
+{
+  "antes": {
+    "_id": "LR-42BD5B84",
+    "total": 22870,
+    "status": "paid",
+    "updated_at": {
+      "$date": "2026-12-08T23:02:21.377Z"
+    }
+  },
+  "despues": {
+    "_id": "LR-42BD5B84",
+    "total": 22870,
+    "status": "paid",
+    "updated_at": {
+      "$date": "2026-12-08T23:02:21.377Z"
+    }
+  }
+}

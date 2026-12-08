@@ -1,6 +1,6 @@
 # Reporte de carga sobre el sistema REAL (Módulo 9, reentrega)
 
-**Tipo de dato: MEDICIÓN** · 2026-12-08T18:14:01-03:00 · mismos objetivos declarados antes de medir que en la entrega anterior.
+**Tipo de dato: MEDICIÓN** · 2026-12-08T20:00:19-03:00 · mismos objetivos declarados antes de medir que en la entrega anterior.
 
 ## Entorno y método
 
@@ -14,12 +14,12 @@
 
 | Operación | n | req/s | p50 ms | p95 ms | p99 ms | errores | objetivo p95 | veredicto |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| GET /products (anónimo) | 742 | 60.7 | 367 | 774 | 1521 | 0 | 300 | NO cumple |
-| POST /graphql pedidos+productos | 257 | 20.4 | 1110 | 2372 | 2488 | 0 | 500 | NO cumple |
-| POST /orders | 82 | 5.8 | 1070 | 1590 | 1607 | 0 | 800 | NO cumple |
-| POST /orders/{id}/pay | 82 | 5.8 | 911 | 1376 | 1533 | 0 | 800 | NO cumple |
-| POST sandbox-decision (webhook→payments→orders→inventory) | 82 | 5.8 | 2142 | 3065 | 3217 | 0 | 1500 | NO cumple |
-| POST /graphql panelOperacion (agregación, ver volumen) | 30 | — | 53 | 112 | 113 | 0 | 1000 | cumple |
+| GET /products (anónimo) | 644 | 52.0 | 436 | 785 | 998 | 0 | 300 | NO cumple |
+| POST /graphql pedidos+productos | 206 | 16.5 | 1372 | 3231 | 3589 | 0 | 500 | NO cumple |
+| POST /orders | 75 | 5.6 | 1025 | 1398 | 1808 | 0 | 800 | NO cumple |
+| POST /orders/{id}/pay | 75 | 5.6 | 787 | 1683 | 1812 | 0 | 800 | NO cumple |
+| POST sandbox-decision (webhook→payments→orders→inventory) | 75 | 5.6 | 2444 | 4248 | 4722 | 0 | 1500 | NO cumple |
+| POST /graphql panelOperacion (agregación, ver volumen) | 30 | — | 37 | 77 | 80 | 0 | 1000 | cumple |
 
 Pedidos totales en la base al medir el panel: **5030** (MongoDB real; la proyección anual de ~73 000 sigue siendo una extrapolación NO medida).
 
@@ -27,19 +27,19 @@ Pedidos totales en la base al medir el panel: **5030** (MongoDB real; la proyecc
 
 | Contenedor | CPU media % | CPU máx % | Memoria máx MiB |
 |---|---:|---:|---:|
-| auth | 20 | 161 | 111 |
-| clients | 5 | 41 | 60 |
-| frontend | 0 | 0 | 17 |
-| gateway | 32 | 65 | 60 |
-| graphql | 6 | 52 | 75 |
-| inventory | 23 | 58 | 64 |
-| mongo | 18 | 54 | 277 |
-| orders | 23 | 55 | 77 |
-| payments | 6 | 69 | 88 |
-| rabbitmq | 10 | 37 | 165 |
-| tls | 2 | 7 | 26 |
-| vault | 4 | 21 | 309 |
-| **suma** | 148 | 187 | — |
+| auth | 18 | 120 | 111 |
+| clients | 4 | 35 | 60 |
+| frontend | 0 | 0 | 16 |
+| gateway | 29 | 62 | 61 |
+| graphql | 6 | 64 | 72 |
+| inventory | 22 | 46 | 65 |
+| mongo | 18 | 55 | 286 |
+| orders | 21 | 42 | 81 |
+| payments | 6 | 54 | 90 |
+| rabbitmq | 10 | 40 | 175 |
+| tls | 2 | 8 | 29 |
+| vault | 4 | 22 | 292 |
+| **suma** | 141 | 182 | — |
 
 (100 % = un núcleo completo; incluye MongoDB, Vault, RabbitMQ y el proxy TLS; el generador de carga no está incluido.)
 

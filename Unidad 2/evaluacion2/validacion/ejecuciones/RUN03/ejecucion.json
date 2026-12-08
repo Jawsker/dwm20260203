@@ -1,0 +1,1172 @@
+{
+  "id": "RUN03",
+  "protocolo": "1.1",
+  "inicio": "2026-12-08T20:01:18-03:00",
+  "zona_horaria": "America/Santiago",
+  "ejecutor": "Matías Palma",
+  "commit": "06294a2",
+  "entorno": {
+    "tipo": "Docker Compose (componentes reales)",
+    "codespace": "glorious-guide-wvv559ppv4pc9v7x",
+    "docker": "29.9.2-2",
+    "servicios": [
+      "auth: running starting",
+      "bootstrap: exited",
+      "clients: running starting",
+      "frontend: running",
+      "gateway: running starting",
+      "graphql: running starting",
+      "inventory: running starting",
+      "mongo: running healthy",
+      "orders: running starting",
+      "payments: running starting",
+      "rabbitmq: running healthy",
+      "tls: running",
+      "vault: running healthy"
+    ],
+    "imagenes": [
+      "caddy:2.8-alpine",
+      "hashicorp/vault:1.17",
+      "libre-y-rico-auth:latest",
+      "libre-y-rico-bootstrap:latest",
+      "libre-y-rico-clients:latest",
+      "libre-y-rico-gateway:latest",
+      "libre-y-rico-graphql:latest",
+      "libre-y-rico-inventory:latest",
+      "libre-y-rico-orders:latest",
+      "libre-y-rico-payments:latest",
+      "mongo:7",
+      "php:8.3-apache",
+      "rabbitmq:3.13-alpine"
+    ]
+  },
+  "restaurado_desde_cero": true,
+  "vistas": {
+    "E": {
+      "nombre": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null
+    },
+    "M": {
+      "nombre": "movil",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "emulacion": "Pixel 7"
+    }
+  },
+  "valido_como_evidencia": true,
+  "navegador": "Chromium 153.0.8010.12 (Playwright, sin interfaz gráfica)",
+  "fin": "2026-12-08T20:04:27-03:00",
+  "resultados": [
+    {
+      "prueba": "P01",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA01"
+      ],
+      "inicio": "2026-12-08T20:01:43-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P01E-E01",
+          "tipo": "captura",
+          "descripcion": "Catálogo cargado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P01E-E01.png"
+        },
+        {
+          "id": "RUN03-P01E-E02",
+          "tipo": "json",
+          "descripcion": "GET /api/v1/products (correlación e01ae21cd7a84b9f)",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P01E-E02.json"
+        },
+        {
+          "id": "RUN03-P01E-E03",
+          "tipo": "json",
+          "descripcion": "Comparación pantalla vs API (nombre, precio)",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P01E-E03.json"
+        },
+        {
+          "id": "RUN03-P01E-E04",
+          "tipo": "captura",
+          "descripcion": "Filtro «Panes» aplicado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P01E-E04.png"
+        }
+      ],
+      "observado": "12 tarjetas iguales a la API; filtro Panes muestra 4 de 4 panes.",
+      "estado": "aprobada",
+      "duracion_s": 6.4,
+      "fin": "2026-12-08T20:01:49-03:00"
+    },
+    {
+      "prueba": "P01",
+      "vista": "M",
+      "nombre_vista": "movil",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "emulacion": "Pixel 7",
+      "criterios": [
+        "CA01"
+      ],
+      "inicio": "2026-12-08T20:01:49-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P01M-E01",
+          "tipo": "captura",
+          "descripcion": "Catálogo cargado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P01M-E01.png"
+        },
+        {
+          "id": "RUN03-P01M-E02",
+          "tipo": "json",
+          "descripcion": "GET /api/v1/products (correlación 72d47ba83e9148a5)",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P01M-E02.json"
+        },
+        {
+          "id": "RUN03-P01M-E03",
+          "tipo": "json",
+          "descripcion": "Comparación pantalla vs API (nombre, precio)",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P01M-E03.json"
+        },
+        {
+          "id": "RUN03-P01M-E04",
+          "tipo": "captura",
+          "descripcion": "Filtro «Panes» aplicado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P01M-E04.png"
+        }
+      ],
+      "observado": "12 tarjetas iguales a la API; filtro Panes muestra 4 de 4 panes.",
+      "estado": "aprobada",
+      "duracion_s": 4.8,
+      "fin": "2026-12-08T20:01:54-03:00"
+    },
+    {
+      "prueba": "P03",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA03"
+      ],
+      "inicio": "2026-12-08T20:01:54-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P03E-E01",
+          "tipo": "captura",
+          "descripcion": "Pantalla de pago tras confirmar",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P03E-E01.png"
+        },
+        {
+          "id": "RUN03-P03E-E02",
+          "tipo": "json",
+          "descripcion": "POST /api/v1/orders: solicitud y respuesta",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P03E-E02.json"
+        },
+        {
+          "id": "RUN03-P03E-E03",
+          "tipo": "log",
+          "descripcion": "Logs de gateway, auth, orders e inventory con correlación d49c61567349482b",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P03E-E03.txt"
+        },
+        {
+          "id": "RUN03-P03E-E04",
+          "tipo": "json",
+          "descripcion": "MongoDB: pedido, reserva y conteo de pedidos de u_ana",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P03E-E04.json"
+        }
+      ],
+      "observado": "Pedido LR-B3949959 201, total 22870 = Σ precios API; solicitud solo con ids y cantidades; correlación d49c61567349482b en auth, gateway, inventory, orders; base: awaiting_payment y reserva activa.",
+      "estado": "aprobada",
+      "duracion_s": 10.6,
+      "fin": "2026-12-08T20:02:05-03:00"
+    },
+    {
+      "prueba": "P03",
+      "vista": "M",
+      "nombre_vista": "movil",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "emulacion": "Pixel 7",
+      "criterios": [
+        "CA03"
+      ],
+      "inicio": "2026-12-08T20:02:05-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P03M-E01",
+          "tipo": "captura",
+          "descripcion": "Pantalla de pago tras confirmar",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P03M-E01.png"
+        },
+        {
+          "id": "RUN03-P03M-E02",
+          "tipo": "json",
+          "descripcion": "POST /api/v1/orders: solicitud y respuesta",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P03M-E02.json"
+        },
+        {
+          "id": "RUN03-P03M-E03",
+          "tipo": "log",
+          "descripcion": "Logs de gateway, auth, orders e inventory con correlación 24954f34ba304105",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P03M-E03.txt"
+        },
+        {
+          "id": "RUN03-P03M-E04",
+          "tipo": "json",
+          "descripcion": "MongoDB: pedido, reserva y conteo de pedidos de u_ana",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P03M-E04.json"
+        }
+      ],
+      "observado": "Pedido LR-42BD5B84 201, total 22870 = Σ precios API; solicitud solo con ids y cantidades; correlación 24954f34ba304105 en auth, gateway, inventory, orders; base: awaiting_payment y reserva activa.",
+      "estado": "aprobada",
+      "duracion_s": 10.7,
+      "fin": "2026-12-08T20:02:15-03:00"
+    },
+    {
+      "prueba": "P04",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA04"
+      ],
+      "inicio": "2026-12-08T20:02:15-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P04E-E01",
+          "tipo": "captura",
+          "descripcion": "Pago aprobado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04E-E01.png"
+        },
+        {
+          "id": "RUN03-P04E-E02",
+          "tipo": "json",
+          "descripcion": "POST sandbox-decision: solicitud y respuesta",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04E-E02.json"
+        },
+        {
+          "id": "RUN03-P04E-E03",
+          "tipo": "log",
+          "descripcion": "Logs de payments y orders para la confirmación",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04E-E03.txt"
+        },
+        {
+          "id": "RUN03-P04E-E04",
+          "tipo": "json",
+          "descripcion": "MongoDB: pedido tras el pago",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04E-E04.json"
+        },
+        {
+          "id": "RUN03-P04E-E05",
+          "tipo": "captura",
+          "descripcion": "Pago tras recargar la página",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04E-E05.png"
+        },
+        {
+          "id": "RUN03-P04E-E06",
+          "tipo": "captura",
+          "descripcion": "Mis pedidos en una sesión nueva",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04E-E06.png"
+        }
+      ],
+      "observado": "«Pagado» en pantalla, tras recargar y en sesión nueva; base status=paid.",
+      "estado": "aprobada",
+      "duracion_s": 5.3,
+      "fin": "2026-12-08T20:02:21-03:00"
+    },
+    {
+      "prueba": "P04",
+      "vista": "M",
+      "nombre_vista": "movil",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "emulacion": "Pixel 7",
+      "criterios": [
+        "CA04"
+      ],
+      "inicio": "2026-12-08T20:02:21-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P04M-E01",
+          "tipo": "captura",
+          "descripcion": "Pago aprobado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04M-E01.png"
+        },
+        {
+          "id": "RUN03-P04M-E02",
+          "tipo": "json",
+          "descripcion": "POST sandbox-decision: solicitud y respuesta",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04M-E02.json"
+        },
+        {
+          "id": "RUN03-P04M-E03",
+          "tipo": "log",
+          "descripcion": "Logs de payments y orders para la confirmación",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04M-E03.txt"
+        },
+        {
+          "id": "RUN03-P04M-E04",
+          "tipo": "json",
+          "descripcion": "MongoDB: pedido tras el pago",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04M-E04.json"
+        },
+        {
+          "id": "RUN03-P04M-E05",
+          "tipo": "captura",
+          "descripcion": "Pago tras recargar la página",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04M-E05.png"
+        },
+        {
+          "id": "RUN03-P04M-E06",
+          "tipo": "captura",
+          "descripcion": "Mis pedidos en una sesión nueva",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P04M-E06.png"
+        }
+      ],
+      "observado": "«Pagado» en pantalla, tras recargar y en sesión nueva; base status=paid.",
+      "estado": "aprobada",
+      "duracion_s": 5.0,
+      "fin": "2026-12-08T20:02:26-03:00"
+    },
+    {
+      "prueba": "P08",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA08"
+      ],
+      "inicio": "2026-12-08T20:02:26-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P08E-E01",
+          "tipo": "captura",
+          "descripcion": "Mis pedidos",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P08E-E01.png"
+        },
+        {
+          "id": "RUN03-P08E-E02",
+          "tipo": "json",
+          "descripcion": "Solicitudes GraphQL de la pantalla",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P08E-E02.json"
+        },
+        {
+          "id": "RUN03-P08E-E03",
+          "tipo": "log",
+          "descripcion": "Log de graphql, orders e inventory para la consulta",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P08E-E03.txt"
+        },
+        {
+          "id": "RUN03-P08E-E04",
+          "tipo": "json",
+          "descripcion": "MongoDB: pedido mostrado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P08E-E04.json"
+        }
+      ],
+      "observado": "Una consulta GraphQL; el pedido LR-B3949959 se muestra «Pagado» con el total de la base.",
+      "estado": "aprobada",
+      "duracion_s": 3.6,
+      "fin": "2026-12-08T20:02:29-03:00"
+    },
+    {
+      "prueba": "P08",
+      "vista": "M",
+      "nombre_vista": "movil",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "emulacion": "Pixel 7",
+      "criterios": [
+        "CA08"
+      ],
+      "inicio": "2026-12-08T20:02:29-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P08M-E01",
+          "tipo": "captura",
+          "descripcion": "Mis pedidos",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P08M-E01.png"
+        },
+        {
+          "id": "RUN03-P08M-E02",
+          "tipo": "json",
+          "descripcion": "Solicitudes GraphQL de la pantalla",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P08M-E02.json"
+        },
+        {
+          "id": "RUN03-P08M-E03",
+          "tipo": "log",
+          "descripcion": "Log de graphql, orders e inventory para la consulta",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P08M-E03.txt"
+        },
+        {
+          "id": "RUN03-P08M-E04",
+          "tipo": "json",
+          "descripcion": "MongoDB: pedido mostrado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P08M-E04.json"
+        }
+      ],
+      "observado": "Una consulta GraphQL; el pedido LR-42BD5B84 se muestra «Pagado» con el total de la base.",
+      "estado": "aprobada",
+      "duracion_s": 4.1,
+      "fin": "2026-12-08T20:02:33-03:00"
+    },
+    {
+      "prueba": "P12",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA12"
+      ],
+      "inicio": "2026-12-08T20:02:33-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P12E-E01",
+          "tipo": "captura",
+          "descripcion": "Beto abre el pedido de Ana",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P12E-E01.png"
+        },
+        {
+          "id": "RUN03-P12E-E02",
+          "tipo": "json",
+          "descripcion": "GET /api/v1/orders/LR-B3949959 como Beto (correlación a873fe8dc8894d98)",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P12E-E02.json"
+        },
+        {
+          "id": "RUN03-P12E-E03",
+          "tipo": "json",
+          "descripcion": "MongoDB: pedido de Ana antes y después",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P12E-E03.json"
+        }
+      ],
+      "observado": "«No encontramos ese pedido» sin datos; API 404; pedido de Ana sin cambios.",
+      "estado": "aprobada",
+      "duracion_s": 4.4,
+      "fin": "2026-12-08T20:02:38-03:00"
+    },
+    {
+      "prueba": "P12",
+      "vista": "M",
+      "nombre_vista": "movil",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "emulacion": "Pixel 7",
+      "criterios": [
+        "CA12"
+      ],
+      "inicio": "2026-12-08T20:02:38-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P12M-E01",
+          "tipo": "captura",
+          "descripcion": "Beto abre el pedido de Ana",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P12M-E01.png"
+        },
+        {
+          "id": "RUN03-P12M-E02",
+          "tipo": "json",
+          "descripcion": "GET /api/v1/orders/LR-42BD5B84 como Beto (correlación 5af407e7abae430a)",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P12M-E02.json"
+        },
+        {
+          "id": "RUN03-P12M-E03",
+          "tipo": "json",
+          "descripcion": "MongoDB: pedido de Ana antes y después",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P12M-E03.json"
+        }
+      ],
+      "observado": "«No encontramos ese pedido» sin datos; API 404; pedido de Ana sin cambios.",
+      "estado": "aprobada",
+      "duracion_s": 5.3,
+      "fin": "2026-12-08T20:02:43-03:00"
+    },
+    {
+      "prueba": "P11",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA11"
+      ],
+      "inicio": "2026-12-08T20:02:43-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P11E-E01",
+          "tipo": "captura",
+          "descripcion": "Teléfono inválido rechazado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P11E-E01.png"
+        },
+        {
+          "id": "RUN03-P11E-E02",
+          "tipo": "captura",
+          "descripcion": "Teléfono válido tras recargar",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P11E-E02.png"
+        },
+        {
+          "id": "RUN03-P11E-E03",
+          "tipo": "json",
+          "descripcion": "Solicitudes PUT /clients/me",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P11E-E03.json"
+        },
+        {
+          "id": "RUN03-P11E-E04",
+          "tipo": "json",
+          "descripcion": "MongoDB clients u_beto: antes, tras inválido, tras válido",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P11E-E04.json"
+        }
+      ],
+      "observado": "Inválido → 400 con mensaje y base sin cambio; válido → +56 9 5555 0001 persiste tras recargar; restaurado.",
+      "estado": "aprobada",
+      "duracion_s": 7.6,
+      "fin": "2026-12-08T20:02:51-03:00"
+    },
+    {
+      "prueba": "P11",
+      "vista": "M",
+      "nombre_vista": "movil",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "emulacion": "Pixel 7",
+      "criterios": [
+        "CA11"
+      ],
+      "inicio": "2026-12-08T20:02:51-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P11M-E01",
+          "tipo": "captura",
+          "descripcion": "Teléfono inválido rechazado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P11M-E01.png"
+        },
+        {
+          "id": "RUN03-P11M-E02",
+          "tipo": "captura",
+          "descripcion": "Teléfono válido tras recargar",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P11M-E02.png"
+        },
+        {
+          "id": "RUN03-P11M-E03",
+          "tipo": "json",
+          "descripcion": "Solicitudes PUT /clients/me",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P11M-E03.json"
+        },
+        {
+          "id": "RUN03-P11M-E04",
+          "tipo": "json",
+          "descripcion": "MongoDB clients u_beto: antes, tras inválido, tras válido",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P11M-E04.json"
+        }
+      ],
+      "observado": "Inválido → 400 con mensaje y base sin cambio; válido → +56 9 5555 0002 persiste tras recargar; restaurado.",
+      "estado": "aprobada",
+      "duracion_s": 6.5,
+      "fin": "2026-12-08T20:02:57-03:00"
+    },
+    {
+      "prueba": "P09",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA09"
+      ],
+      "inicio": "2026-12-08T20:02:57-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P09E-E01",
+          "tipo": "captura",
+          "descripcion": "Mis pedidos sin sesión",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P09E-E01.png"
+        },
+        {
+          "id": "RUN03-P09E-E02",
+          "tipo": "json",
+          "descripcion": "GET /api/v1/orders/{id} sin sesión (correlación d13758df293746ce)",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P09E-E02.json"
+        }
+      ],
+      "observado": "Modal de acceso y aviso; API 401 sin datos del pedido.",
+      "estado": "aprobada",
+      "duracion_s": 0.6,
+      "fin": "2026-12-08T20:02:58-03:00"
+    },
+    {
+      "prueba": "P09",
+      "vista": "M",
+      "nombre_vista": "movil",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "emulacion": "Pixel 7",
+      "criterios": [
+        "CA09"
+      ],
+      "inicio": "2026-12-08T20:02:58-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P09M-E01",
+          "tipo": "captura",
+          "descripcion": "Mis pedidos sin sesión",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P09M-E01.png"
+        },
+        {
+          "id": "RUN03-P09M-E02",
+          "tipo": "json",
+          "descripcion": "GET /api/v1/orders/{id} sin sesión (correlación 29e15876d7bd4573)",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P09M-E02.json"
+        }
+      ],
+      "observado": "Modal de acceso y aviso; API 401 sin datos del pedido.",
+      "estado": "aprobada",
+      "duracion_s": 1.1,
+      "fin": "2026-12-08T20:02:59-03:00"
+    },
+    {
+      "prueba": "P05",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA05"
+      ],
+      "inicio": "2026-12-08T20:02:59-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P05E-E01",
+          "tipo": "captura",
+          "descripcion": "Mensaje de stock insuficiente",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P05E-E01.png"
+        },
+        {
+          "id": "RUN03-P05E-E02",
+          "tipo": "json",
+          "descripcion": "POST /api/v1/orders rechazado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P05E-E02.json"
+        },
+        {
+          "id": "RUN03-P05E-E03",
+          "tipo": "json",
+          "descripcion": "Estado de p09 y conteo de pedidos",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P05E-E03.json"
+        }
+      ],
+      "observado": "409 insufficient_stock con mensaje en pantalla; sin pedido activo nuevo (solo queda el registro «rejected» de la saga) ni reserva; stock restaurado.",
+      "estado": "aprobada",
+      "duracion_s": 7.8,
+      "fin": "2026-12-08T20:03:07-03:00"
+    },
+    {
+      "prueba": "P06",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA06"
+      ],
+      "inicio": "2026-12-08T20:03:07-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P06E-E01",
+          "tipo": "captura",
+          "descripcion": "Primer intento: respuesta perdida",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P06E-E01.png"
+        },
+        {
+          "id": "RUN03-P06E-E02",
+          "tipo": "captura",
+          "descripcion": "Segundo intento: pantalla de pago",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P06E-E02.png"
+        },
+        {
+          "id": "RUN03-P06E-E03",
+          "tipo": "json",
+          "descripcion": "Claves de idempotencia, pedido del primer intento (respuesta que no llegó) y del segundo",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P06E-E03.json"
+        }
+      ],
+      "observado": "Mismo pedido LR-A56E86C4 en ambos intentos con la misma Idempotency-Key; un solo pedido nuevo en la base.",
+      "estado": "aprobada",
+      "duracion_s": 7.4,
+      "fin": "2026-12-08T20:03:14-03:00"
+    },
+    {
+      "prueba": "P07",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA07"
+      ],
+      "inicio": "2026-12-08T20:03:14-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P07E-E01",
+          "tipo": "captura",
+          "descripcion": "Pago rechazado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P07E-E01.png"
+        },
+        {
+          "id": "RUN03-P07E-E02",
+          "tipo": "json",
+          "descripcion": "POST sandbox-decision (reject)",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P07E-E02.json"
+        },
+        {
+          "id": "RUN03-P07E-E03",
+          "tipo": "json",
+          "descripcion": "Pedido tras el rechazo (API autorizada y MongoDB)",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P07E-E03.json"
+        }
+      ],
+      "observado": "Aviso de rechazo; pedido LR-AAACDF81 sigue awaiting_payment con pago failed.",
+      "estado": "aprobada",
+      "duracion_s": 4.3,
+      "fin": "2026-12-08T20:03:19-03:00"
+    },
+    {
+      "prueba": "P13",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA15"
+      ],
+      "inicio": "2026-12-08T20:03:19-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P13E-E01",
+          "tipo": "captura",
+          "descripcion": "Cliente en el panel",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P13E-E01.png"
+        },
+        {
+          "id": "RUN03-P13E-E02",
+          "tipo": "json",
+          "descripcion": "GET /api/v1/admin/products como cliente (correlación 1f30e7cfde2b432b)",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P13E-E02.json"
+        },
+        {
+          "id": "RUN03-P13E-E03",
+          "tipo": "log",
+          "descripcion": "Log del gateway para esa solicitud",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P13E-E03.txt"
+        },
+        {
+          "id": "RUN03-P13E-E04",
+          "tipo": "captura",
+          "descripcion": "Auditoría en el panel",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P13E-E04.png"
+        }
+      ],
+      "observado": "Cliente: aviso y 403 con denegación en el gateway; auditoría sin datos personales ni acciones.",
+      "estado": "aprobada",
+      "duracion_s": 4.4,
+      "fin": "2026-12-08T20:03:23-03:00"
+    },
+    {
+      "prueba": "P14",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA14"
+      ],
+      "inicio": "2026-12-08T20:03:23-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P14E-E01",
+          "tipo": "captura",
+          "descripcion": "Personal inicia la preparación",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P14E-E01.png"
+        },
+        {
+          "id": "RUN03-P14E-E02",
+          "tipo": "json",
+          "descripcion": "POST /api/v1/admin/orders/{id}/status",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P14E-E02.json"
+        },
+        {
+          "id": "RUN03-P14E-E03",
+          "tipo": "log",
+          "descripcion": "Logs de gateway y orders",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P14E-E03.txt"
+        },
+        {
+          "id": "RUN03-P14E-E04",
+          "tipo": "json",
+          "descripcion": "MongoDB: estado e historial",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P14E-E04.json"
+        },
+        {
+          "id": "RUN03-P14E-E05",
+          "tipo": "captura",
+          "descripcion": "La clienta ve el nuevo estado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P14E-E05.png"
+        }
+      ],
+      "observado": "Panel con nombre de la clienta; status=preparing con historial; la clienta ve «En preparación».",
+      "estado": "aprobada",
+      "duracion_s": 7.5,
+      "fin": "2026-12-08T20:03:31-03:00"
+    },
+    {
+      "prueba": "P14",
+      "vista": "M",
+      "nombre_vista": "movil",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "emulacion": "Pixel 7",
+      "criterios": [
+        "CA14"
+      ],
+      "inicio": "2026-12-08T20:03:31-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P14M-E01",
+          "tipo": "captura",
+          "descripcion": "Personal inicia la preparación",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P14M-E01.png"
+        },
+        {
+          "id": "RUN03-P14M-E02",
+          "tipo": "json",
+          "descripcion": "POST /api/v1/admin/orders/{id}/status",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P14M-E02.json"
+        },
+        {
+          "id": "RUN03-P14M-E03",
+          "tipo": "log",
+          "descripcion": "Logs de gateway y orders",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P14M-E03.txt"
+        },
+        {
+          "id": "RUN03-P14M-E04",
+          "tipo": "json",
+          "descripcion": "MongoDB: estado e historial",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P14M-E04.json"
+        },
+        {
+          "id": "RUN03-P14M-E05",
+          "tipo": "captura",
+          "descripcion": "La clienta ve el nuevo estado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P14M-E05.png"
+        }
+      ],
+      "observado": "Panel con nombre de la clienta; status=preparing con historial; la clienta ve «En preparación».",
+      "estado": "aprobada",
+      "duracion_s": 6.8,
+      "fin": "2026-12-08T20:03:37-03:00"
+    },
+    {
+      "prueba": "P16",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA16"
+      ],
+      "inicio": "2026-12-08T20:03:37-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P16E-E01",
+          "tipo": "json",
+          "descripcion": "Consultas que exceden los límites y sus respuestas",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P16E-E01.json"
+        }
+      ],
+      "observado": "Consultas con 6 alias y con exceso de tokens rechazadas sin datos.",
+      "estado": "aprobada",
+      "duracion_s": 2.4,
+      "fin": "2026-12-08T20:03:40-03:00"
+    },
+    {
+      "prueba": "P15",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA13"
+      ],
+      "inicio": "2026-12-08T20:03:40-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P15E-E01",
+          "tipo": "captura",
+          "descripcion": "Mis pedidos con inventory detenido",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P15E-E01.png"
+        },
+        {
+          "id": "RUN03-P15E-E02",
+          "tipo": "json",
+          "descripcion": "Respuesta GraphQL con error parcial",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P15E-E02.json"
+        },
+        {
+          "id": "RUN03-P15E-E03",
+          "tipo": "log",
+          "descripcion": "Log de graphql para la consulta",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P15E-E03.txt"
+        },
+        {
+          "id": "RUN03-P15E-E04",
+          "tipo": "captura",
+          "descripcion": "Mis pedidos con inventory recuperado",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P15E-E04.png"
+        }
+      ],
+      "observado": "5 pedidos visibles con aviso de datos incompletos; tras reiniciar inventory, sin aviso.",
+      "estado": "aprobada",
+      "duracion_s": 14.4,
+      "fin": "2026-12-08T20:03:54-03:00"
+    },
+    {
+      "prueba": "P02",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA02"
+      ],
+      "inicio": "2026-12-08T20:03:54-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P02E-E01",
+          "tipo": "captura",
+          "descripcion": "Catálogo con inventory detenido",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P02E-E01.png"
+        },
+        {
+          "id": "RUN03-P02E-E02",
+          "tipo": "json",
+          "descripcion": "Solicitud del catálogo durante la caída",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P02E-E02.json"
+        },
+        {
+          "id": "RUN03-P02E-E03",
+          "tipo": "log",
+          "descripcion": "Log del gateway para esa solicitud",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P02E-E03.txt"
+        },
+        {
+          "id": "RUN03-P02E-E04",
+          "tipo": "captura",
+          "descripcion": "Catálogo recuperado tras «Reintentar»",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P02E-E04.png"
+        }
+      ],
+      "observado": "Error 503 con mensaje y «Reintentar»; tras reiniciar inventory, 12 tarjetas.",
+      "estado": "aprobada",
+      "duracion_s": 10.2,
+      "fin": "2026-12-08T20:04:04-03:00"
+    },
+    {
+      "prueba": "P02",
+      "vista": "M",
+      "nombre_vista": "movil",
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "emulacion": "Pixel 7",
+      "criterios": [
+        "CA02"
+      ],
+      "inicio": "2026-12-08T20:04:04-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P02M-E01",
+          "tipo": "captura",
+          "descripcion": "Catálogo con inventory detenido",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P02M-E01.png"
+        },
+        {
+          "id": "RUN03-P02M-E02",
+          "tipo": "json",
+          "descripcion": "Solicitud del catálogo durante la caída",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P02M-E02.json"
+        },
+        {
+          "id": "RUN03-P02M-E03",
+          "tipo": "log",
+          "descripcion": "Log del gateway para esa solicitud",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P02M-E03.txt"
+        },
+        {
+          "id": "RUN03-P02M-E04",
+          "tipo": "captura",
+          "descripcion": "Catálogo recuperado tras «Reintentar»",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P02M-E04.png"
+        }
+      ],
+      "observado": "Error 503 con mensaje y «Reintentar»; tras reiniciar inventory, 12 tarjetas.",
+      "estado": "aprobada",
+      "duracion_s": 12.3,
+      "fin": "2026-12-08T20:04:17-03:00"
+    },
+    {
+      "prueba": "P10",
+      "vista": "E",
+      "nombre_vista": "escritorio",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "emulacion": null,
+      "criterios": [
+        "CA10"
+      ],
+      "inicio": "2026-12-08T20:04:17-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P10E-E01",
+          "tipo": "json",
+          "descripcion": "Preparación: sesión vencida",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P10E-E01.json"
+        },
+        {
+          "id": "RUN03-P10E-E02",
+          "tipo": "captura",
+          "descripcion": "Interfaz tras confirmar con la sesión vencida",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P10E-E02.png"
+        },
+        {
+          "id": "RUN03-P10E-E03",
+          "tipo": "json",
+          "descripcion": "POST /api/v1/orders con sesión vencida",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P10E-E03.json"
+        },
+        {
+          "id": "RUN03-P10E-E04",
+          "tipo": "log",
+          "descripcion": "Log de gateway y auth para esa solicitud",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P10E-E04.txt"
+        },
+        {
+          "id": "RUN03-P10E-E05",
+          "tipo": "json",
+          "descripcion": "Conteo de pedidos de u_ana",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P10E-E05.json"
+        }
+      ],
+      "observado": "401; la interfaz abre el acceso; sin pedido nuevo.",
+      "estado": "aprobada",
+      "duracion_s": 7.3,
+      "fin": "2026-12-08T20:04:24-03:00"
+    },
+    {
+      "prueba": "P17",
+      "vista": "-",
+      "nombre_vista": "sin interfaz",
+      "viewport": null,
+      "emulacion": null,
+      "criterios": [
+        "CA17"
+      ],
+      "inicio": "2026-12-08T20:04:24-03:00",
+      "evidencias": [
+        {
+          "id": "RUN03-P17--E01",
+          "tipo": "json",
+          "descripcion": "Llamada directa a orders con clave de servicio falsa",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P17--E01.json"
+        },
+        {
+          "id": "RUN03-P17--E02",
+          "tipo": "log",
+          "descripcion": "Log de orders para esa llamada",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P17--E02.txt"
+        },
+        {
+          "id": "RUN03-P17--E03",
+          "tipo": "json",
+          "descripcion": "Webhook con firma inválida",
+          "archivo": "ejecuciones/RUN03/evidencias/RUN03-P17--E03.json"
+        }
+      ],
+      "observado": "Clave falsa → 401 con «RECHAZADA» en el log de orders; webhook con firma falsa → 401.",
+      "estado": "aprobada",
+      "duracion_s": 2.7,
+      "fin": "2026-12-08T20:04:27-03:00"
+    }
+  ]
+}

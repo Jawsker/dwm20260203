@@ -1,0 +1,23 @@
+{
+  "metodo": "POST",
+  "ruta": "/api/v1/orders",
+  "estado": 401,
+  "correlacion": "8e954c216f0045a0",
+  "idempotency_key": "b00b563d-136f-43b5-a624-bc5c4f761e46",
+  "solicitud": {
+    "items": [
+      {
+        "product_id": "p04",
+        "qty": 1
+      }
+    ]
+  },
+  "respuesta": {
+    "error": {
+      "code": "unauthenticated",
+      "message": "Inicia sesión para continuar.",
+      "correlation_id": "8e954c216f0045a0"
+    }
+  },
+  "set_cookie": null
+}

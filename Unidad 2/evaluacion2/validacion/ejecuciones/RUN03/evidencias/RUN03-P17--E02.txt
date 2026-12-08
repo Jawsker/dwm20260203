@@ -1,0 +1,2 @@
+2026-12-08T23:04:26.717Z  orders    cid=dc75b7d6bdef4e3e  W  orders: llamada RECHAZADA, la clave de 'gateway' no coincide con el secreto edge/gateway__orders
+2026-12-08T23:04:26.718Z  orders    cid=dc75b7d6bdef4e3e  I  request

@@ -1,0 +1,37 @@
+{
+  "pedido": {
+    "_id": "LR-B3949959",
+    "user_id": "u_ana",
+    "items": [
+      {
+        "product_id": "p01",
+        "nombre": "Pan de molde",
+        "qty": 2,
+        "unit_price": 3190,
+        "subtotal": 6380
+      },
+      {
+        "product_id": "p05",
+        "nombre": "Cheesecake de frutos rojos",
+        "qty": 1,
+        "unit_price": 16490,
+        "subtotal": 16490
+      }
+    ],
+    "total": 22870,
+    "status": "awaiting_payment"
+  },
+  "reserva": {
+    "_id": "LR-B3949959",
+    "items": {
+      "p01": 2,
+      "p05": 1
+    },
+    "status": "active",
+    "created_at": {
+      "$date": "2026-12-08T23:01:59.827Z"
+    }
+  },
+  "conteo_antes": 0,
+  "conteo_despues": 1
+}

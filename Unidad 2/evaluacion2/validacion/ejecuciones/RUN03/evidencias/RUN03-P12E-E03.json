@@ -1,0 +1,18 @@
+{
+  "antes": {
+    "_id": "LR-B3949959",
+    "total": 22870,
+    "status": "paid",
+    "updated_at": {
+      "$date": "2026-12-08T23:02:16.025Z"
+    }
+  },
+  "despues": {
+    "_id": "LR-B3949959",
+    "total": 22870,
+    "status": "paid",
+    "updated_at": {
+      "$date": "2026-12-08T23:02:16.025Z"
+    }
+  }
+}

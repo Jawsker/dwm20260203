@@ -57,4 +57,4 @@ tests/test_99_resiliencia.py::test_auth_caido_falla_cerrado PASSED       [ 98%]
 tests/test_99_resiliencia.py::test_limite_de_profundidad_graphql PASSED  [100%]
 
 - generated xml file: /workspaces/dwm20260203/Unidad 2/evaluacion2/docs/evidencia/real/junit.xml -
-================== 48 passed, 3 skipped in 183.01s (0:03:03) ===================
+================== 48 passed, 3 skipped in 199.67s (0:03:19) ===================

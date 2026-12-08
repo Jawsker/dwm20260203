@@ -1,0 +1,102 @@
+{
+  "pantalla": [
+    [
+      "Avena y miel",
+      4290
+    ],
+    [
+      "Baguette rústica",
+      3490
+    ],
+    [
+      "Brownie individual",
+      1990
+    ],
+    [
+      "Cheesecake de frutos rojos",
+      16490
+    ],
+    [
+      "Chips de chocolate",
+      4590
+    ],
+    [
+      "Empanaditas de queso",
+      5990
+    ],
+    [
+      "Hallulla sin gluten",
+      2990
+    ],
+    [
+      "Mini croissants salados",
+      5490
+    ],
+    [
+      "Palitos de queso",
+      3790
+    ],
+    [
+      "Pan de molde",
+      3190
+    ],
+    [
+      "Pan pita sin gluten",
+      3290
+    ],
+    [
+      "Torta de chocolate",
+      18990
+    ]
+  ],
+  "api": [
+    [
+      "Avena y miel",
+      4290
+    ],
+    [
+      "Baguette rústica",
+      3490
+    ],
+    [
+      "Brownie individual",
+      1990
+    ],
+    [
+      "Cheesecake de frutos rojos",
+      16490
+    ],
+    [
+      "Chips de chocolate",
+      4590
+    ],
+    [
+      "Empanaditas de queso",
+      5990
+    ],
+    [
+      "Hallulla sin gluten",
+      2990
+    ],
+    [
+      "Mini croissants salados",
+      5490
+    ],
+    [
+      "Palitos de queso",
+      3790
+    ],
+    [
+      "Pan de molde",
+      3190
+    ],
+    [
+      "Pan pita sin gluten",
+      3290
+    ],
+    [
+      "Torta de chocolate",
+      18990
+    ]
+  ]
+}
