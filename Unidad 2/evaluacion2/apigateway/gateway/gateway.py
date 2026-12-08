@@ -13,8 +13,10 @@ Qué hace, en orden, con cada solicitud:
 """
 from __future__ import annotations
 
+import ipaddress
 import os
 import re
+import socket
 import time
 from collections import defaultdict, deque
 from typing import Optional
@@ -233,6 +235,41 @@ def _controlled_failure(upstream) -> bool:
 
 
 # --------------------------------------------------------------- despacho
+# ---- IP real del cliente detrás de un proxy de confianza ----------------------------------------------------------
+# Delante del gateway puede haber un proxy (TLS o el contenedor del sitio). Sin esto, todos los clientes llegarían con
+# la IP del proxy y compartirían un mismo límite de solicitudes. Solo se cree en X-Forwarded-For cuando la conexión
+# viene de un proxy declarado en LR_TRUSTED_PROXIES (nombres de contenedor o IP); de cualquier otro origen se ignora,
+# porque un cliente podría inventar esa cabecera para esquivar el límite.
+_PROXIES_CACHE: dict = {"t": 0.0, "ips": set()}
+
+
+def _proxies_de_confianza() -> set:
+    if time.monotonic() - _PROXIES_CACHE["t"] > 30:
+        ips = set()
+        for nombre in filter(None, (x.strip() for x in os.getenv("LR_TRUSTED_PROXIES", "").split(","))):
+            try:
+                ips.add(str(ipaddress.ip_address(nombre)))
+            except ValueError:
+                try:
+                    ips.update(socket.gethostbyname_ex(nombre)[2])
+                except OSError:
+                    pass  # el proxy no está levantado: no se confía en nada que venga a su nombre
+        _PROXIES_CACHE.update(t=time.monotonic(), ips=ips)
+    return _PROXIES_CACHE["ips"]
+
+
+def client_ip(request: Request) -> str:
+    directo = request.client.host if request.client else "unknown"
+    reenviado = request.headers.get("x-forwarded-for")
+    if reenviado and directo in _proxies_de_confianza():
+        ultimo = reenviado.split(",")[-1].strip()  # lo agrega nuestro proxy; lo anterior lo pudo escribir el cliente
+        try:
+            return str(ipaddress.ip_address(ultimo))
+        except ValueError:
+            return directo
+    return directo
+
+
 @app.api_route("/{full_path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH", "HEAD"], include_in_schema=False)
 async def dispatch(request: Request, full_path: str):
     path = "/" + full_path
@@ -245,7 +282,7 @@ async def dispatch(request: Request, full_path: str):
             return raise_405
         raise ApiError(404, "not_found", "Ruta inexistente.")
 
-    ip = request.client.host if request.client else "unknown"
+    ip = client_ip(request)
     rate_limit(route.rate, ip)
 
     body = b""

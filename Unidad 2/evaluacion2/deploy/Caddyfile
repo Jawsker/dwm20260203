@@ -1,0 +1,22 @@
+# Proxy TLS de borde (contenedor «tls»). Termina HTTPS y reparte:
+#   /api/*  → API Gateway (gateway:8000)
+#   resto   → sitio (frontend:80)
+# «tls internal»: Caddy crea su propia autoridad certificadora local y emite el certificado de localhost.
+# Para que el navegador no avise, se puede instalar su certificado raíz (ver README). En producción se reemplaza
+# por un dominio real y Caddy obtiene el certificado público automáticamente.
+{
+	auto_https disable_redirects
+	admin off
+}
+
+https://localhost:8443 {
+	tls internal
+	encode gzip
+	header Strict-Transport-Security "max-age=31536000"
+	handle /api/* {
+		reverse_proxy gateway:8000
+	}
+	handle {
+		reverse_proxy frontend:80
+	}
+}

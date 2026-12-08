@@ -1,0 +1,20 @@
+# Ajustes SOLO para ejecutar las pruebas automáticas contra el sistema real (scripts/validar_real.sh lo usa).
+# Se suma al archivo principal:
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.pruebas.yml up --build -d
+# Cambia únicamente parámetros de tiempo y de límite, para que las pruebas no esperen 15 minutos a que venza un
+# pedido ni choquen con el límite de solicitudes (todas salen de la misma IP). Componentes, red, secretos y datos son
+# los mismos del despliegue normal: MongoDB, Vault y RabbitMQ reales.
+services:
+  orders:
+    environment:
+      LR_ORDER_TTL_SECONDS: "6"          # normal: 900 (15 min)
+      LR_SWEEP_INTERVAL_SECONDS: "1"     # normal: 30
+  gateway:
+    environment:
+      LR_RATE_LOGIN: "500"               # normal: 20 por minuto e IP
+      LR_RATE_WRITE: "500"               # normal: 60
+      LR_ALLOWED_ORIGINS: "https://localhost:8443,http://localhost:8080,http://127.0.0.1:8080"
+      LR_COOKIE_SECURE: "1"
+  auth:
+    environment:
+      LR_LOGIN_MAX_FAILS: "5"

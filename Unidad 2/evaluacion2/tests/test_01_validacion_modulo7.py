@@ -3,8 +3,9 @@
 Cada prueba indica: entrada, identidad, resultado esperado y componente que lo verifica.
 """
 import httpx
+import pytest
 
-from conftest import API, post_webhook, sign_event, place_order, stock_of
+from conftest import API, DOCKER, http, post_webhook, sign_event, place_order, stock_of
 
 
 def test_V1_acceso_anonimo_al_catalogo(anon):
@@ -76,20 +77,24 @@ def test_V5_acceso_directo_al_backend_sin_identidad(stack, ana):
     de identidad inventadas · esperado: 401. Verifica: cada servicio (clave de arista por llamador, comparación en tiempo constante)."""
     for port, path in [(9000, "/internal/products"), (9100, "/internal/orders"), (9200, "/internal/clients/me"),
                        (8100, "/internal/login"), (9300, "/internal/payments"), (8090, "/graphql")]:
-        r = httpx.request("POST" if path in ("/internal/login", "/internal/payments", "/graphql") else "GET",
-                          f"http://127.0.0.1:{port}{path}", json={}, timeout=5)
-        assert r.status_code == 401, (port, path, r.status_code)
-        assert r.json()["error"]["code"] == "edge_unauthorized"
+        metodo = "POST" if path in ("/internal/login", "/internal/payments", "/graphql") else "GET"
+        estado, cuerpo = stack.interno(metodo, port, path)       # en docker: desde dentro de la red privada
+        assert estado == 401, (port, path, estado)
+        assert cuerpo["error"]["code"] == "edge_unauthorized"
     forged = {"X-Edge-Caller": "gateway", "X-Edge-Key": "clave-inventada", "X-Auth-User": "u_admin", "X-Auth-Role": "admin"}
-    assert httpx.get("http://127.0.0.1:9100/internal/orders", headers=forged, timeout=5).status_code == 401
-    assert httpx.get("http://127.0.0.1:9000/internal/products", headers={"X-Edge-Caller": "nadie", "X-Edge-Key": "x"}, timeout=5).status_code == 401
+    assert stack.interno("GET", 9100, "/internal/orders", forged)[0] == 401
+    assert stack.interno("GET", 9000, "/internal/products", {"X-Edge-Caller": "nadie", "X-Edge-Key": "x"})[0] == 401
+    if DOCKER:  # además, desde fuera de Docker los servicios privados ni siquiera son alcanzables
+        for port in (9000, 9100, 9200, 8100, 9300, 8090, 27017, 8200, 61613):
+            with pytest.raises(httpx.TransportError):
+                httpx.get(f"http://127.0.0.1:{port}/", timeout=3)
     # Cabeceras de identidad enviadas por el navegador al gateway se descartan: sigue siendo Ana.
     r = ana.get("/auth/session", headers={"X-Auth-User": "u_admin", "X-Auth-Role": "admin", "X-Edge-Caller": "gateway"})
     assert r.json()["user_id"] == "u_ana" and r.json()["role"] == "customer"
     assert ana.post("/admin/maintenance/sweep", headers={"X-Auth-Role": "admin"}).status_code == 403
     # Los endpoints internos no se publican por el gateway
     assert ana.get("/../internal/products").status_code in (404, 400)
-    assert httpx.get(f"{stack.base}/internal/products", timeout=5).status_code == 404
+    assert http.get(f"{stack.base}/internal/products", timeout=5).status_code == 404
 
 
 def test_V6_confirmar_pago_con_datos_alterados(stack, ana, beto, staff):
@@ -149,17 +154,17 @@ def test_V6_confirmar_pago_con_datos_alterados(stack, ana, beto, staff):
 def test_token_bearer_para_clientes_que_no_son_navegador(stack):
     """S27 · entrada: POST /auth/token y luego Authorization: Bearer · identidad: cliente · esperado: mismo control de sesión y rol que con cookie; sin cookie emitida; token inválido → 401 · componente: gateway + auth."""
     base = stack.base + "/api/v1"
-    r = httpx.post(base + "/auth/token", json={"email": "ana@ejemplo.cl", "password": stack.seed_password}, timeout=10)
+    r = http.post(base + "/auth/token", json={"email": "ana@ejemplo.cl", "password": stack.seed_password}, timeout=10)
     assert r.status_code == 200 and "set-cookie" not in r.headers
     tok = r.json()["access_token"]
     assert r.json()["token_type"] == "bearer"
     h = {"Authorization": f"Bearer {tok}"}
-    assert httpx.get(base + "/auth/session", headers=h, timeout=10).json()["role"] == "customer"
-    creado = httpx.post(base + "/orders", json={"items": [{"product_id": "p05", "qty": 1}]}, headers=h, timeout=10)
+    assert http.get(base + "/auth/session", headers=h, timeout=10).json()["role"] == "customer"
+    creado = http.post(base + "/orders", json={"items": [{"product_id": "p05", "qty": 1}]}, headers=h, timeout=10)
     assert creado.status_code == 201
-    assert httpx.get(base + "/admin/contact", headers=h, timeout=10).status_code == 403          # el rol sigue mandando
-    assert httpx.get(base + "/auth/session", headers={"Authorization": "Bearer falso"}, timeout=10).status_code == 401
-    assert httpx.post(base + "/auth/token", json={"email": "ana@ejemplo.cl", "password": "mala-clave-000"}, timeout=10).status_code == 401
-    httpx.post(base + f"/orders/{creado.json()['id']}/cancel", headers=h, timeout=10)
-    assert httpx.post(base + "/auth/logout", headers=h, timeout=10).status_code == 204          # revocación
-    assert httpx.get(base + "/auth/session", headers=h, timeout=10).status_code == 401
+    assert http.get(base + "/admin/contact", headers=h, timeout=10).status_code == 403          # el rol sigue mandando
+    assert http.get(base + "/auth/session", headers={"Authorization": "Bearer falso"}, timeout=10).status_code == 401
+    assert http.post(base + "/auth/token", json={"email": "ana@ejemplo.cl", "password": "mala-clave-000"}, timeout=10).status_code == 401
+    http.post(base + f"/orders/{creado.json()['id']}/cancel", headers=h, timeout=10)
+    assert http.post(base + "/auth/logout", headers=h, timeout=10).status_code == 204          # revocación
+    assert http.get(base + "/auth/session", headers=h, timeout=10).status_code == 401

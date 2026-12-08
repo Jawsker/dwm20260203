@@ -1,7 +1,7 @@
 # Libre & Rico — Evaluación 2. Arranque: ver README.md (sección «Cómo ejecutar»).
 #
 # Redes:
-#   public  → sale a tu máquina. Solo gateway (8000) y frontend (8080) publican puertos.
+#   public  → sale a tu máquina. Publican puertos: tls (8443, HTTPS), frontend (8080) y gateway (8000).
 #   private → internal:true, sin ruta hacia afuera. Aquí viven mongo, vault y los 6 servicios privados.
 name: libre-y-rico
 
@@ -27,6 +27,7 @@ volumes:
   tok-payments: {}
   tok-graphql: {}
   tok-gateway: {}
+  caddy-data: {}
 
 services:
   vault:
@@ -165,15 +166,35 @@ services:
       VAULT_ADDR: http://vault:8200
       VAULT_TOKEN_FILE: /run/token/token
       LR_SECRETS_MODE: vault
-      LR_ALLOWED_ORIGINS: ${LR_ALLOWED_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
-      LR_COOKIE_SECURE: ${LR_COOKIE_SECURE:-0}
+      LR_ALLOWED_ORIGINS: ${LR_ALLOWED_ORIGINS:-https://localhost:8443,http://localhost:8080,http://127.0.0.1:8080}
+      LR_COOKIE_SECURE: ${LR_COOKIE_SECURE:-1}
+      LR_TRUSTED_PROXIES: tls,frontend   # solo de estos se acepta X-Forwarded-For (límite de solicitudes por cliente)
     volumes: [tok-gateway:/run/token:ro]
     ports: ["8000:8000"]
     networks: [public, private]
   frontend:
     image: php:8.3-apache
+    # El sitio reenvía /api/ al gateway: el navegador ve sitio y API en la misma dirección (cookie de sesión sin
+    # problemas de dominio cruzado), tanto en http://localhost:8080 como detrás del proxy TLS.
+    command: ["sh", "-c", "a2enmod -q proxy proxy_http && exec apache2-foreground"]
     environment:
-      LR_API_BASE: ${LR_API_BASE:-http://localhost:8000}
-    volumes: [../frontend:/var/www/html:ro]
+      LR_API_BASE: ${LR_API_BASE:-same-origin}
+    volumes:
+      - ../frontend:/var/www/html:ro
+      - ./frontend-proxy.conf:/etc/apache2/conf-enabled/lr-proxy.conf:ro
+    depends_on:
+      gateway: {condition: service_started}
     ports: ["8080:80"]
+    networks: [public]
+
+  # Borde HTTPS: https://localhost:8443 (sitio y API). Certificado de una autoridad local de Caddy.
+  tls:
+    image: caddy:2.8-alpine
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data            # conserva la autoridad local: el certificado raíz no cambia entre arranques
+    depends_on:
+      gateway: {condition: service_started}
+      frontend: {condition: service_started}
+    ports: ["8443:8443"]
     networks: [public]

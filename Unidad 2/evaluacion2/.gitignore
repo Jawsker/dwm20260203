@@ -9,3 +9,4 @@ deploy/.env
 
 # Ejecuciones de depuración local (no son evidencia de la Unidad 3)
 validacion/ejecuciones/*-LOCAL/
+validacion/.caddy-root.crt

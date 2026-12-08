@@ -190,9 +190,7 @@ def test_eliminar_cuenta_borra_perfil_y_anonimiza_pedidos(stack, staff):
 
 
 def test_los_logs_no_contienen_credenciales_ni_datos_personales(stack):
-    blob = ""
-    for f in (stack.log_dir).glob("*.log"):
-        blob += f.read_text(errors="ignore")
+    blob = stack.todos_los_logs()        # en docker: docker compose logs de los 7 servicios
     assert blob  # hay logs
     assert stack.seed_password not in blob and stack.webhook_secret not in blob
     assert "lr_session" not in blob and "@ejemplo.cl" not in blob and "+56 9" not in blob

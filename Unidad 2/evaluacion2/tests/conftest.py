@@ -1,6 +1,7 @@
 import hashlib
 import hmac
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -15,21 +16,64 @@ from dev_local import PORTS, Stack  # noqa: E402
 ORIGIN = "http://localhost:8080"
 API = "/api/v1"
 
+# «local»  (por defecto): 7 procesos con base en memoria (mongomock) y secretos por variables de entorno.
+# «docker»: el sistema REAL con docker compose — MongoDB, Vault y RabbitMQ reales, entrada por HTTPS (Caddy).
+MODO = os.environ.get("LR_PRUEBAS_ENTORNO", "local")
+DOCKER = MODO == "docker"
+VERIFY = True   # en modo docker: contexto TLS con la autoridad local de Caddy (se verifica el certificado)
+solo_docker = pytest.mark.skipif(not DOCKER, reason="requiere el sistema real (LR_PRUEBAS_ENTORNO=docker)")
+
+
+def _preparar_local(s):
+    """Da al Stack local la misma interfaz que el DockerStack."""
+    s.modo, s.origin, s.verify = "local", ORIGIN, True
+
+    def interno(metodo, puerto, ruta, headers=None):
+        r = httpx.request(metodo, f"http://127.0.0.1:{puerto}{ruta}", json={}, headers=headers or {}, timeout=5)
+        try:
+            return r.status_code, r.json()
+        except ValueError:
+            return r.status_code, None
+    s.interno = interno
+    s.todos_los_logs = lambda: "".join(f.read_text(errors="ignore") for f in s.log_dir.glob("*.log"))
+    return s
+
 
 @pytest.fixture(scope="session")
 def stack():
-    s = Stack(overrides={"LR_ORDER_TTL_SECONDS": "6", "LR_SWEEP_INTERVAL_SECONDS": "1", "LR_RATE_LOGIN": "500",
-                         "LR_RATE_WRITE": "500", "LR_LOGIN_MAX_FAILS": "5"}).start()
+    global VERIFY, ORIGIN
+    if DOCKER:
+        from entorno_docker import DockerStack
+        s = DockerStack()
+        s.esperar_api()
+        VERIFY, ORIGIN = s.verify, s.origin
+        yield s
+        s.stop()
+        return
+    s = _preparar_local(Stack(overrides={"LR_ORDER_TTL_SECONDS": "6", "LR_SWEEP_INTERVAL_SECONDS": "1", "LR_RATE_LOGIN": "500",
+                                         "LR_RATE_WRITE": "500", "LR_LOGIN_MAX_FAILS": "5"}).start())
     yield s
     s.stop()
+
+
+class _Http:
+    """httpx con la verificación TLS del entorno (en modo docker, contra la autoridad de Caddy)."""
+    def request(self, metodo, url, **kw): return httpx.request(metodo, url, verify=VERIFY, **kw)
+    def get(self, url, **kw): return httpx.get(url, verify=VERIFY, **kw)
+    def post(self, url, **kw): return httpx.post(url, verify=VERIFY, **kw)
+
+
+http = _Http()
+_POR_DEFECTO = object()
 
 
 class Api:
     """Cliente de pruebas: conserva la cookie de sesión como lo haría un navegador."""
 
-    def __init__(self, base: str, origin: str | None = ORIGIN):
+    def __init__(self, base: str, origin=_POR_DEFECTO):
+        origin = ORIGIN if origin is _POR_DEFECTO else origin
         headers = {"Origin": origin} if origin else {}
-        self.c = httpx.Client(base_url=base, headers=headers, timeout=15)
+        self.c = httpx.Client(base_url=base, headers=headers, timeout=15, verify=VERIFY)
 
     def req(self, method, path, **kw):
         return self.c.request(method, API + path, **kw)
@@ -78,7 +122,7 @@ def post_webhook(stack, raw: bytes, signature: str | None):
     headers = {"Content-Type": "application/json"}
     if signature is not None:
         headers["X-Provider-Signature"] = signature
-    return httpx.post(f"{stack.base}{API}/webhooks/payments", content=raw, headers=headers, timeout=10)
+    return http.post(f"{stack.base}{API}/webhooks/payments", content=raw, headers=headers, timeout=10)
 
 
 def stock_of(staff_api: Api, pid: str) -> dict:

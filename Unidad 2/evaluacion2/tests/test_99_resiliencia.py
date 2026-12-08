@@ -1,16 +1,14 @@
-"""Indisponibilidad de dependencias. Va al final: detiene y reinicia procesos del stack local."""
-import httpx
-
-from conftest import place_order
+"""Indisponibilidad de dependencias. Va al final: detiene y reinicia servicios (procesos locales o contenedores)."""
+from conftest import http, place_order
 
 
 def test_inventory_caido_degrada_de_forma_controlada(stack, ana):
     oid = place_order(ana, [{"product_id": "p01", "qty": 1}]).json()["id"]
     stack.stop_service("inventory")
     try:
-        r = httpx.get(f"{stack.base}/api/v1/products", timeout=15)
+        r = http.get(f"{stack.base}/api/v1/products", timeout=15)
         assert r.status_code == 503 and r.json()["error"]["code"] == "upstream_unavailable"
-        assert "Traceback" not in r.text and "127.0.0.1" not in r.text           # sin detalles internos
+        assert "Traceback" not in r.text and "127.0.0.1" not in r.text and "inventory:9000" not in r.text           # sin detalles internos
         # crear pedido necesita inventory: falla limpio y deja el pedido rechazado, no colgado
         n = place_order(ana, [{"product_id": "p01", "qty": 1}])
         assert n.status_code == 503
@@ -46,7 +44,7 @@ def test_auth_caido_falla_cerrado(stack, ana):
 def test_limite_de_profundidad_graphql(stack):
     """El esquema actual llega a profundidad 5; se reinicia graphql con límite 3 para probar el rechazo."""
     from conftest import Api
-    # Auth se reinició en la prueba anterior (base en memoria): hay que abrir sesión de nuevo.
+    # Auth se reinició en la prueba anterior (en modo local la base está en memoria): se abre sesión de nuevo.
     ana = Api(stack.base).login("ana@ejemplo.cl", stack.seed_password)
     q5 = "{ pedidos(primeros:1){ items{ lineas{ producto{ emoji } } } } }"
     assert "errors" not in ana.gql(q5).json()                                      # límite de producción (6): pasa

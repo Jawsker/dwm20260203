@@ -17,6 +17,10 @@ from coilmq.store.memory import MemoryQueue
 from coilmq.topic import TopicManager
 
 from conftest import pay_and_decide, place_order, wait_for
+from conftest import DOCKER
+
+# En modo docker se usa el RabbitMQ real: ver test_05b_mensajeria_real.py
+pytestmark = pytest.mark.skipif(DOCKER, reason="modo local (broker en memoria)")
 
 PUERTO = 61699
 VHOST = socket.getfqdn()  # CoilMQ exige que la cabecera host coincida con el nombre de la máquina
