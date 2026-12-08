@@ -78,7 +78,7 @@ class Run:
         self.resultados = []
         self.contadores = {}
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-        sucio = bool(subprocess.run(["git", "status", "--porcelain", "--", ".", ":!validacion/ejecuciones"], cwd=ROOT,
+        sucio = bool(subprocess.run(["git", "status", "--porcelain", "--", ".", ":!validacion/ejecuciones", ":!docs/evidencia"], cwd=ROOT,
                                     capture_output=True, text=True).stdout.strip())
         self.meta = {"id": self.id, "protocolo": PROTOCOLO_VERSION, "inicio": ahora(), "zona_horaria": "America/Santiago",
                      "ejecutor": args.ejecutor, "commit": commit + ("-modificado" if sucio else ""),

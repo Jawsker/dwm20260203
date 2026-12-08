@@ -8,12 +8,24 @@ posterior se registra en CAMBIOS_PROTOCOLO con su motivo y las pruebas que deben
 Los IDs de requisito conservan la numeración de la Unidad 2 (RF1 → R01, RNF1 → R14, …).
 """
 
-PROTOCOLO_VERSION = "1.0"
+PROTOCOLO_VERSION = "1.1"
 LINEA_BASE = {"commit": "29cc037", "tag": "u3-linea-base",
               "descripcion": "Versión entregada y evaluada en la Unidad 2 (Evaluación 2 + video de integración)."}
 
 CAMBIOS_PROTOCOLO = [
-    # {"version": "1.1", "fecha": "...", "cambio": "...", "motivo": "...", "repetir": ["P03"]},
+    {"version": "1.1", "fecha": "2026-12-08", "commit": "60193fc",
+     "cambio": "CA05: «no se crea ningún pedido» → «no queda ningún pedido activo»; P05 cuenta los pedidos con estado "
+               "distinto de «rejected».",
+     "motivo": "RUN01-P05E mostró 409, sin reserva y stock intacto, pero contó un documento nuevo: el registro «rejected» "
+               "que orders guarda por diseño (máquina de estados de la U2: pending_reservation → rejected). El criterio "
+               "1.0 contradecía ese diseño documentado; la propiedad protegida (no vender ni reservar sin stock) no cambia. "
+               "El sistema no se modificó para este caso. Nota: el número de versión se actualizó después de RUN02, por "
+               "eso RUN02 registra «1.0» aunque ya usó este criterio (ver INC-02).",
+     "repetir": ["P05"]},
+    {"version": "1.1", "fecha": "2026-12-08", "commit": "(este)",
+     "cambio": "F10 (inventario) deja de listar CA06, que pertenece a F03 (idempotencia); F10 queda sin prueba de interfaz.",
+     "motivo": "Error de transcripción detectado al construir la matriz de trazabilidad. No cambia ninguna ejecución.",
+     "repetir": []},
 ]
 
 # ------------------------------------------------------------------------------------------- requisitos
@@ -80,7 +92,7 @@ FLUJOS = {
             "Integrado en U2.", "ninguna", ["CA14", "CA15"]),
     "F10": ("Administrar inventario y catálogo", ["R10"], "Mantener stock y productos", "personal, administración",
             "admin.php (Inventario)", "Frontend → Gateway → inventory", "products", "Media",
-            "Stock incorrecto produce sobreventa o ventas perdidas.", "Integrado en U2.", "ninguna", ["CA06"]),
+            "Stock incorrecto produce sobreventa o ventas perdidas.", "Integrado en U2.", "ninguna", []),
     "F11": ("Alta de cuentas del personal", ["R13"], "Dar acceso al equipo", "administración", "(solo API)",
             "Gateway → auth", "users", "Media", "Sin pantalla; validado con pruebas automáticas de U2.",
             "Integrado en U2 (sin pantalla).", "ninguna", []),
